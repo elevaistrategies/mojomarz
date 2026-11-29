@@ -10,74 +10,67 @@
     el.textContent = new Date().getFullYear();
   });
 
-  document.querySelectorAll('[data-contact-email]').forEach(el => {
-    el.textContent = c.contactEmail;
-    if (el.tagName === 'A') el.href = `mailto:${c.contactEmail}`;
-  });
-
-  document.querySelectorAll('[data-shop-link]').forEach(el => {
-    el.href = c.shopOpen ? c.shopUrl : 'shop.html';
-  });
-
   document.querySelectorAll('[data-config-image]').forEach(el => {
     const src = c.assets && c.assets[el.dataset.configImage];
     if (src) el.src = src;
   });
 
-  const toggle = document.querySelector('.menu-toggle');
-  const mobileNav = document.querySelector('#mobile-nav');
-
-  if (toggle && mobileNav) {
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!open));
-      mobileNav.hidden = open;
-      document.body.classList.toggle('menu-open', !open);
-    });
-  }
+  document.querySelectorAll('[data-contact-email]').forEach(el => {
+    el.textContent = c.contactEmail || '';
+    if (el.tagName === 'A') el.href = `mailto:${c.contactEmail}`;
+  });
 
   document.querySelectorAll('[data-newsletter-form]').forEach(form => {
     form.addEventListener('submit', e => {
       e.preventDefault();
       const note = form.parentElement.querySelector('[data-newsletter-note]');
-      if (note) note.textContent = 'Email list connection is coming soon. Follow @mojomarz for updates.';
+      if (note) note.textContent = 'Email signup connection coming soon.';
       form.reset();
     });
   });
 
-  const contactForm = document.querySelector('[data-contact-form]');
-  if (contactForm) {
-    contactForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const data = new FormData(contactForm);
-      const subject = encodeURIComponent(`Website message from ${data.get('name') || 'visitor'}`);
-      const body = encodeURIComponent(
-        `Name: ${data.get('name') || ''}\n` +
-        `Email: ${data.get('email') || ''}\n` +
-        `Phone: ${data.get('phone') || ''}\n\n` +
-        `${data.get('message') || ''}`
-      );
-      window.location.href = `mailto:${c.contactEmail}?subject=${subject}&body=${body}`;
+  setupMenu();
+  setupVideoExperience();
+
+  function setupMenu() {
+    const button = document.querySelector('.menu-toggle');
+    const layer = document.querySelector('#mobile-nav');
+
+    if (!button || !layer) return;
+
+    const close = () => {
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-label', 'Open menu');
+      layer.classList.remove('open');
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('menu-open');
+    };
+
+    const open = () => {
+      button.setAttribute('aria-expanded', 'true');
+      button.setAttribute('aria-label', 'Close menu');
+      layer.classList.add('open');
+      layer.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('menu-open');
+    };
+
+    button.addEventListener('click', () => {
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      isOpen ? close() : open();
+    });
+
+    layer.addEventListener('click', e => {
+      if (e.target === layer) close();
+    });
+
+    layer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', close);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') close();
     });
   }
-
-  const observer = 'IntersectionObserver' in window
-    ? new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 })
-    : null;
-
-  document.querySelectorAll('.reveal').forEach(el => {
-    if (observer) observer.observe(el);
-    else el.classList.add('revealed');
-  });
-
-  setupVideoExperience();
 
   function setupVideoExperience() {
     const roots = document.querySelectorAll('[data-video-experience]');
@@ -92,41 +85,45 @@
       if (elf) elf.hidden = !(mode === 'elfsight' || mode === 'both');
 
       if ((mode === 'custom' || mode === 'both') && custom) {
-        initCustomCarousel(custom);
+        initCustomGallery(custom);
       }
 
       if ((mode === 'elfsight' || mode === 'both') && elf) {
-        loadElfsight(root, elf, custom, mode);
+        loadElfsight(elf, custom, mode);
       }
     });
   }
 
-  let elfsightScriptRequested = false;
+  let elfsightRequested = false;
 
-  function loadElfsight(root, elf, custom, mode) {
-    const widgetId = c.elfsight && c.elfsight.widgetId
-      ? c.elfsight.widgetId
-      : '9f028876-76eb-43d6-8099-6cf72b3633a8';
+  function loadElfsight(elf, custom, mode) {
+    const widgetId =
+      c.elfsight && c.elfsight.widgetId
+        ? c.elfsight.widgetId
+        : '9f028876-76eb-43d6-8099-6cf72b3633a8';
 
     const slot = elf.querySelector('[data-elfsight-slot]');
+
     if (slot) {
       slot.className = `elfsight-app-${widgetId}`;
       slot.setAttribute('data-elfsight-app-lazy', '');
     }
 
-    if (!elfsightScriptRequested) {
-      elfsightScriptRequested = true;
+    if (!elfsightRequested) {
+      elfsightRequested = true;
+
       const script = document.createElement('script');
-      script.src = 'https://static.elfsight.com/platform/platform.js';
+      script.src = 'https://elfsightcdn.com/platform.js';
       script.async = true;
       document.head.appendChild(script);
     }
 
-    const allowFallback =
+    const canFallback =
       mode === 'elfsight' &&
+      custom &&
       (!c.elfsight || c.elfsight.fallbackToCustom !== false);
 
-    if (!allowFallback || !custom) return;
+    if (!canFallback) return;
 
     const delay = Number(c.elfsight && c.elfsight.fallbackDelayMs) || 4500;
 
@@ -134,185 +131,215 @@
       const rendered =
         elf.querySelector('iframe') ||
         elf.querySelector('[class*="eapps-"]') ||
-        elf.offsetHeight > 120;
+        elf.offsetHeight > 160;
 
       if (!rendered) {
         elf.hidden = true;
         custom.hidden = false;
-        initCustomCarousel(custom);
+        initCustomGallery(custom);
       }
     }, delay);
   }
 
-  let youtubeApiPromise;
+  let ytPromise;
 
   function loadYouTubeApi() {
     if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
-    if (youtubeApiPromise) return youtubeApiPromise;
+    if (ytPromise) return ytPromise;
 
-    youtubeApiPromise = new Promise((resolve, reject) => {
-      const previousReady = window.onYouTubeIframeAPIReady;
+    ytPromise = new Promise((resolve, reject) => {
+      const oldReady = window.onYouTubeIframeAPIReady;
       let settled = false;
 
       window.onYouTubeIframeAPIReady = function () {
-        if (typeof previousReady === 'function') previousReady();
+        if (typeof oldReady === 'function') oldReady();
         settled = true;
         resolve(window.YT);
       };
 
-      const existing = document.querySelector('script[src="https://www.youtube.com/iframe_api"]');
-
-      if (!existing) {
-        const script = document.createElement('script');
-        script.src = 'https://www.youtube.com/iframe_api';
-        script.onerror = () => {
-          if (!settled) reject(new Error('YouTube iframe API failed to load'));
+      if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        const s = document.createElement('script');
+        s.src = 'https://www.youtube.com/iframe_api';
+        s.async = true;
+        s.onerror = () => {
+          if (!settled) reject(new Error('YouTube API failed to load'));
         };
-        document.head.appendChild(script);
+        document.head.appendChild(s);
       }
 
-      setTimeout(() => {
-        if (!settled && window.YT && window.YT.Player) {
-          settled = true;
-          resolve(window.YT);
+      const poll = setInterval(() => {
+        if (window.YT && window.YT.Player) {
+          clearInterval(poll);
+          if (!settled) {
+            settled = true;
+            resolve(window.YT);
+          }
         }
-      }, 3000);
+      }, 150);
+
+      setTimeout(() => {
+        clearInterval(poll);
+        if (!settled) reject(new Error('YouTube API timeout'));
+      }, 8000);
     });
 
-    return youtubeApiPromise;
+    return ytPromise;
   }
 
-  async function initCustomCarousel(root) {
+  async function initCustomGallery(root) {
     if (root.dataset.initialized === 'true') return;
     root.dataset.initialized = 'true';
 
-    const playerHost = root.querySelector('[data-custom-player]');
     const track = root.querySelector('[data-carousel-track]');
+    const pagination = root.querySelector('[data-carousel-pagination]');
     const prev = root.querySelector('[data-carousel-prev]');
     const next = root.querySelector('[data-carousel-next]');
     const status = root.querySelector('[data-carousel-status]');
     const playlistId = c.youtubePlaylistId;
 
-    if (!playerHost || !track || !playlistId) return;
+    if (!track || !pagination || !playlistId) return;
 
-    // Immediate visible fallback so the section can never appear blank.
-    const fallbackFrame = document.createElement('iframe');
-    fallbackFrame.src =
-      `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(playlistId)}`;
-    fallbackFrame.title = 'Mojo Marz YouTube playlist';
-    fallbackFrame.allow =
-      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    fallbackFrame.allowFullscreen = true;
-    fallbackFrame.style.width = '100%';
-    fallbackFrame.style.height = '100%';
-    fallbackFrame.style.border = '0';
-    playerHost.appendChild(fallbackFrame);
-
-    if (status) status.textContent = 'Loading Mojo Marz videos…';
+    let videoIds = [];
+    let page = 0;
+    const perPage = 3;
 
     try {
       const YT = await loadYouTubeApi();
 
-      playerHost.innerHTML = '';
+      const scratch = document.createElement('div');
+      scratch.style.position = 'absolute';
+      scratch.style.width = '1px';
+      scratch.style.height = '1px';
+      scratch.style.opacity = '0';
+      scratch.style.pointerEvents = 'none';
+      scratch.style.overflow = 'hidden';
+      document.body.appendChild(scratch);
 
-      const player = new YT.Player(playerHost, {
-        width: '100%',
-        height: '100%',
+      new YT.Player(scratch, {
+        width: '1',
+        height: '1',
         playerVars: {
           listType: 'playlist',
           list: playlistId,
-          rel: 0,
           playsinline: 1
         },
         events: {
           onReady: event => {
-            const ids = event.target.getPlaylist() || [];
-            if (ids.length) {
-              renderCards(ids, event.target);
-            } else if (status) {
-              status.textContent = 'Playlist ready — use the player controls to browse videos.';
-            }
-          },
-          onStateChange: event => {
-            if (
-              event.data === YT.PlayerState.PLAYING ||
-              event.data === YT.PlayerState.CUED
-            ) {
-              syncActiveCard(event.target.getPlaylistIndex());
+            videoIds = event.target.getPlaylist() || [];
+            if (videoIds.length) {
+              render();
+              if (status) status.textContent = `${videoIds.length} videos loaded`;
+            } else {
+              renderFallback();
             }
           }
         }
       });
+    } catch (err) {
+      renderFallback();
+    }
 
-      function renderCards(ids, playerInstance) {
-        track.innerHTML = '';
+    function renderFallback() {
+      track.innerHTML = `
+        <a class="video-tile fallback-tile" href="${c.socials.youtube}" target="_blank" rel="noopener">
+          <span class="fallback-title">Watch Mojo Marz on YouTube</span>
+          <span class="fallback-arrow">→</span>
+        </a>
+      `;
+      pagination.innerHTML = '';
+      if (status) status.textContent = 'Open the Mojo Marz YouTube channel';
+    }
 
-        ids.forEach((id, index) => {
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'video-card';
-          card.dataset.index = String(index);
-          card.setAttribute('aria-label', `Play Mojo Marz video ${index + 1}`);
+    function render() {
+      const totalPages = Math.max(1, Math.ceil(videoIds.length / perPage));
+      page = Math.max(0, Math.min(page, totalPages - 1));
 
-          card.innerHTML = `
+      const slice = videoIds.slice(page * perPage, page * perPage + perPage);
+
+      track.innerHTML = slice.map((id, i) => {
+        const absoluteIndex = page * perPage + i + 1;
+        return `
+          <a
+            class="video-tile"
+            href="https://www.youtube.com/watch?v=${id}"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open Mojo Marz video ${absoluteIndex}">
             <span class="video-thumb-wrap">
-              <img class="video-thumb"
-                   src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"
-                   alt=""
-                   loading="lazy">
+              <img
+                class="video-thumb"
+                src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"
+                alt=""
+                loading="lazy">
               <span class="video-play-badge" aria-hidden="true">▶</span>
             </span>
             <span class="video-card-meta">
-              <span class="video-card-kicker">Mojo Marz</span>
-              <span class="video-card-title">Dunk Video ${index + 1}</span>
+              <span class="video-card-title">🎥🏀 Session ${absoluteIndex}</span>
+              <span class="video-card-date">Mojo Marz</span>
+              <span class="video-card-views">Watch on YouTube</span>
             </span>
-          `;
+          </a>
+        `;
+      }).join('');
 
-          card.addEventListener('click', () => {
-            playerInstance.playVideoAt(index);
-            syncActiveCard(index);
-          });
+      renderPagination(totalPages);
+    }
 
-          track.appendChild(card);
+    function renderPagination(totalPages) {
+      pagination.innerHTML = '';
+
+      const maxVisible = 4;
+      const visiblePages = Math.min(totalPages, maxVisible);
+
+      for (let i = 0; i < visiblePages; i++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `page-dot${i === page ? ' active' : ''}`;
+        b.textContent = String(i + 1);
+        b.setAttribute('aria-label', `Show video page ${i + 1}`);
+        b.addEventListener('click', () => {
+          page = i;
+          render();
         });
+        pagination.appendChild(b);
+      }
 
-        if (status) {
-          status.textContent =
-            `${ids.length} video${ids.length === 1 ? '' : 's'} loaded from YouTube.`;
+      if (totalPages > maxVisible) {
+        const dots = document.createElement('span');
+        dots.className = 'pagination-ellipsis';
+        dots.textContent = '…';
+        pagination.appendChild(dots);
+      }
+
+      const nextPage = document.createElement('button');
+      nextPage.type = 'button';
+      nextPage.className = 'page-dot';
+      nextPage.textContent = '›';
+      nextPage.setAttribute('aria-label', 'Next video page');
+      nextPage.disabled = page >= totalPages - 1;
+      nextPage.addEventListener('click', () => {
+        if (page < totalPages - 1) {
+          page += 1;
+          render();
         }
-
-        syncActiveCard(playerInstance.getPlaylistIndex() || 0);
-      }
-
-      function syncActiveCard(activeIndex) {
-        track.querySelectorAll('.video-card').forEach(card => {
-          const active = Number(card.dataset.index) === Number(activeIndex);
-          card.classList.toggle('active', active);
-          card.setAttribute('aria-current', active ? 'true' : 'false');
-        });
-      }
-
-    } catch (err) {
-      if (status) {
-        status.textContent = 'Playlist loaded. Use the YouTube controls to browse videos.';
-      }
+      });
+      pagination.appendChild(nextPage);
     }
 
     if (prev) {
       prev.addEventListener('click', () => {
-        track.scrollBy({
-          left: -(Math.min(track.clientWidth * 0.85, 900)),
-          behavior: 'smooth'
-        });
+        if (!videoIds.length) return;
+        page = Math.max(0, page - 1);
+        render();
       });
     }
 
     if (next) {
       next.addEventListener('click', () => {
-        track.scrollBy({
-          left: Math.min(track.clientWidth * 0.85, 900),
-          behavior: 'smooth'
-        });
+        if (!videoIds.length) return;
+        const totalPages = Math.ceil(videoIds.length / perPage);
+        page = Math.min(totalPages - 1, page + 1);
+        render();
       });
     }
   }

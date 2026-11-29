@@ -1,15 +1,13 @@
 window.MOJO_CONFIG = {
   brand: 'Mojo Marz',
   contactEmail: 'contact@mojomarz.com',
-  announcement: '🚨🚧 Shop Currently Closed 🚧🚨',
 
   shopOpen: false,
   shopUrl: '#',
 
-  // VIDEO MODE:
-  // 'custom'   = custom Mojo Marz carousel only
-  // 'elfsight' = Elfsight only, with automatic custom fallback if it fails
-  // 'both'     = show both for comparison
+  // 'custom'   = custom Mojo Marz gallery
+  // 'elfsight' = original Elfsight widget
+  // 'both'     = show both for testing
   videoMode: 'custom',
 
   youtubePlaylistId: 'PLVlzbU585p1hcvDzW0wTkVweOQ_U1_azH',
@@ -22,7 +20,7 @@ window.MOJO_CONFIG = {
   },
 
   socials: {
-    instagram: 'https://www.instagram.com/mojomarz/',
+    instagram: 'https://www.instagram.com/mojomarz.fitness/',
     tiktok: 'https://www.tiktok.com/@mojomarz',
     youtube: 'https://www.youtube.com/@MojoMarz8/playlists',
     facebook: 'https://www.facebook.com/mojomarz'
