@@ -152,6 +152,7 @@
     const dunkTrack = root.querySelector('[data-dunk-track]');
     const dunkPrev = root.querySelector('[data-dunk-prev]');
     const dunkNext = root.querySelector('[data-dunk-next]');
+    const dunkPagination = root.querySelector('[data-dunk-pagination]');
 
     const trainingGallery = root.querySelector('[data-training-gallery]');
     const trainingTrack = root.querySelector('[data-training-track]');
@@ -306,7 +307,10 @@
       `).join('');
 
       wireInlinePlayers(dunkTrack);
-      requestAnimationFrame(updateDunkArrowVisibility);
+      requestAnimationFrame(() => {
+        updateDunkArrowVisibility();
+        updateDunkPagination();
+      });
     }
 
     function renderTrainingVideo() {
@@ -471,6 +475,62 @@
       dunkNext.hidden = maxScroll <= epsilon || x >= maxScroll - epsilon;
     }
 
+    function getDunkPageState() {
+      const cards = Array.from(dunkTrack.querySelectorAll('.video-tile'));
+      const perPage = 3;
+      const totalPages = Math.max(1, Math.ceil(cards.length / perPage));
+      const maxScroll = Math.max(0, dunkTrack.scrollWidth - dunkTrack.clientWidth);
+      const ratio = maxScroll > 0 ? dunkTrack.scrollLeft / maxScroll : 0;
+      const currentPage = Math.min(totalPages - 1, Math.max(0, Math.round(ratio * (totalPages - 1))));
+      return { cards, perPage, totalPages, currentPage };
+    }
+
+    function scrollToDunkPage(pageIndex) {
+      const { cards, perPage, totalPages } = getDunkPageState();
+      if (!cards.length) return;
+      const safe = Math.min(totalPages - 1, Math.max(0, pageIndex));
+      const target = cards[Math.min(cards.length - 1, safe * perPage)];
+      stopEmbeddedPlayers();
+      dunkTrack.scrollTo({ left: target.offsetLeft - dunkTrack.offsetLeft, behavior: 'smooth' });
+    }
+
+    function updateDunkPagination() {
+      if (!dunkPagination) return;
+      const { totalPages, currentPage } = getDunkPageState();
+      dunkPagination.innerHTML = '';
+      if (totalPages <= 1) return;
+
+      const wanted = new Set([0, totalPages - 1, currentPage - 1, currentPage, currentPage + 1]);
+      const pages = [...wanted].filter(i => i >= 0 && i < totalPages).sort((a,b) => a-b);
+      let previous = -2;
+
+      for (const i of pages) {
+        if (i - previous > 1 && previous >= 0) {
+          const ellipsis = document.createElement('span');
+          ellipsis.className = 'dunk-pagination-ellipsis';
+          ellipsis.textContent = '…';
+          dunkPagination.appendChild(ellipsis);
+        }
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `dunk-page-button${i === currentPage ? ' active' : ''}`;
+        b.textContent = String(i + 1);
+        b.setAttribute('aria-label', `Show dunk video page ${i + 1}`);
+        b.addEventListener('click', () => scrollToDunkPage(i));
+        dunkPagination.appendChild(b);
+        previous = i;
+      }
+
+      const next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'dunk-page-button';
+      next.textContent = '›';
+      next.disabled = currentPage >= totalPages - 1;
+      next.setAttribute('aria-label', 'Next dunk video page');
+      next.addEventListener('click', () => scrollToDunkPage(currentPage + 1));
+      dunkPagination.appendChild(next);
+    }
+
     function scrollDunk(direction) {
       const firstCard = dunkTrack.querySelector('.video-tile');
       if (!firstCard) return;
@@ -518,7 +578,10 @@
 
     dunkTrack.addEventListener('scroll', () => {
       if (dunkRaf) cancelAnimationFrame(dunkRaf);
-      dunkRaf = requestAnimationFrame(updateDunkArrowVisibility);
+      dunkRaf = requestAnimationFrame(() => {
+        updateDunkArrowVisibility();
+        updateDunkPagination();
+      });
     }, { passive: true });
 
     if (dunkPrev) dunkPrev.addEventListener('click', () => scrollDunk(-1));
@@ -573,13 +636,9 @@
 
     trainingTrack.addEventListener('pointerdown', e => {
       if (e.pointerType === 'touch') return;
+      if (e.target.closest('.js-video-media, .video-title-link, iframe, .training-preview')) return;
       pointerStartX = e.clientX;
       pointerId = e.pointerId;
-
-      if (trainingTrack.setPointerCapture) {
-        try { trainingTrack.setPointerCapture(pointerId); } catch (_) {}
-      }
-
       trainingTrack.classList.add('is-dragging');
     });
 
@@ -643,24 +702,6 @@
       }
     }, { passive: false });
 
-    trainingTrack.addEventListener('touchend', e => {
-      if (touchStartX == null || !trainingVideos.length) return;
-
-      const delta = e.changedTouches[0].clientX - touchStartX;
-      touchStartX = null;
-
-      if (Math.abs(delta) < 40) return;
-
-      if (delta < 0 && trainingIndex < trainingVideos.length - 1) {
-        stopEmbeddedPlayers();
-        trainingIndex += 1;
-        renderTrainingVideo();
-      } else if (delta > 0 && trainingIndex > 0) {
-        stopEmbeddedPlayers();
-        trainingIndex -= 1;
-        renderTrainingVideo();
-      }
-    }, { passive: true });
   }
 
   function formatCompact(value) {
