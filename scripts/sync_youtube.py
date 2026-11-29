@@ -12,8 +12,8 @@ API_BASE = "https://www.googleapis.com/youtube/v3"
 HANDLE = os.environ.get("YOUTUBE_HANDLE", "@MojoMarz8")
 API_KEY = os.environ.get("YOUTUBE_API_KEY", "")
 OUTPUT = Path(os.environ.get("YOUTUBE_OUTPUT", "assets/data/youtube.json"))
-MAX_VIDEOS = int(os.environ.get("YOUTUBE_MAX_VIDEOS", "30"))
-MAX_SHORTS = int(os.environ.get("YOUTUBE_MAX_SHORTS", "30"))
+MAX_VIDEOS = int(os.environ.get("YOUTUBE_MAX_VIDEOS", "0"))
+MAX_SHORTS = int(os.environ.get("YOUTUBE_MAX_SHORTS", "0"))
 
 if not API_KEY:
     print("Missing YOUTUBE_API_KEY", file=sys.stderr)
@@ -35,10 +35,13 @@ def yt_dlp_tab(tab, limit):
         sys.executable, "-m", "yt_dlp",
         "--flat-playlist",
         "--dump-single-json",
-        "--playlist-end", str(limit),
         "--no-warnings",
         url,
     ]
+
+    # limit <= 0 means fetch the entire YouTube tab.
+    if limit > 0:
+        cmd[4:4] = ["--playlist-end", str(limit)]
 
     completed = subprocess.run(
         cmd,

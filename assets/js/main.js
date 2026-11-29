@@ -156,6 +156,7 @@
     const trainingGallery = root.querySelector('[data-training-gallery]');
     const trainingTrack = root.querySelector('[data-training-track]');
     const trainingCounter = root.querySelector('[data-training-counter]');
+    const trainingPreviews = root.querySelector('[data-training-previews]');
     const trainingPrev = root.querySelector('[data-training-prev]');
     const trainingNext = root.querySelector('[data-training-next]');
 
@@ -317,6 +318,7 @@
         `;
 
         if (trainingCounter) trainingCounter.textContent = '';
+        if (trainingPreviews) trainingPreviews.innerHTML = '';
         if (trainingPrev) trainingPrev.hidden = true;
         if (trainingNext) trainingNext.hidden = true;
         return;
@@ -351,8 +353,52 @@
         trainingCounter.textContent = `${trainingIndex + 1} / ${trainingVideos.length}`;
       }
 
+      renderTrainingPreviews();
+
       if (trainingPrev) trainingPrev.hidden = trainingIndex === 0;
       if (trainingNext) trainingNext.hidden = trainingIndex === trainingVideos.length - 1;
+    }
+
+    function renderTrainingPreviews() {
+      if (!trainingPreviews) return;
+
+      if (!trainingVideos.length) {
+        trainingPreviews.innerHTML = '';
+        return;
+      }
+
+      trainingPreviews.innerHTML = trainingVideos.map((video, index) => `
+        <button
+          class="training-preview${index === trainingIndex ? ' active' : ''}"
+          type="button"
+          data-training-preview-index="${index}"
+          aria-label="Preview ${escapeHtml(video.title)}">
+          <img
+            src="${escapeHtml(video.thumbnail)}"
+            alt=""
+            loading="lazy">
+        </button>
+      `).join('');
+
+      trainingPreviews.querySelectorAll('[data-training-preview-index]').forEach(button => {
+        button.addEventListener('click', () => {
+          const nextIndex = Number(button.dataset.trainingPreviewIndex);
+          if (!Number.isInteger(nextIndex) || nextIndex === trainingIndex) return;
+
+          stopEmbeddedPlayers();
+          trainingIndex = nextIndex;
+          renderTrainingVideo();
+        });
+      });
+
+      const active = trainingPreviews.querySelector('.training-preview.active');
+      if (active) {
+        active.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest',
+          inline: 'center'
+        });
+      }
     }
 
     function videoMediaMarkup(video, portrait) {
@@ -458,6 +504,7 @@
       `;
 
       trainingTrack.innerHTML = '';
+      if (trainingPreviews) trainingPreviews.innerHTML = '';
 
       if (dunkPrev) dunkPrev.hidden = true;
       if (dunkNext) dunkNext.hidden = true;
@@ -500,6 +547,101 @@
     trainingTrack.addEventListener('touchstart', e => {
       touchStartX = e.changedTouches[0].clientX;
     }, { passive: true });
+
+    trainingTrack.addEventListener('touchend', e => {
+      if (touchStartX == null || !trainingVideos.length) return;
+
+      const delta = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+
+      if (Math.abs(delta) < 40) return;
+
+      if (delta < 0 && trainingIndex < trainingVideos.length - 1) {
+        stopEmbeddedPlayers();
+        trainingIndex += 1;
+        renderTrainingVideo();
+      } else if (delta > 0 && trainingIndex > 0) {
+        stopEmbeddedPlayers();
+        trainingIndex -= 1;
+        renderTrainingVideo();
+      }
+    }, { passive: true });
+
+    // Desktop mouse/pen drag support.
+    let pointerStartX = null;
+    let pointerId = null;
+
+    trainingTrack.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') return;
+      pointerStartX = e.clientX;
+      pointerId = e.pointerId;
+
+      if (trainingTrack.setPointerCapture) {
+        try { trainingTrack.setPointerCapture(pointerId); } catch (_) {}
+      }
+
+      trainingTrack.classList.add('is-dragging');
+    });
+
+    trainingTrack.addEventListener('pointerup', e => {
+      if (pointerStartX == null || e.pointerId !== pointerId) return;
+
+      const delta = e.clientX - pointerStartX;
+      pointerStartX = null;
+      pointerId = null;
+      trainingTrack.classList.remove('is-dragging');
+
+      if (Math.abs(delta) < 45) return;
+
+      if (delta < 0 && trainingIndex < trainingVideos.length - 1) {
+        stopEmbeddedPlayers();
+        trainingIndex += 1;
+        renderTrainingVideo();
+      } else if (delta > 0 && trainingIndex > 0) {
+        stopEmbeddedPlayers();
+        trainingIndex -= 1;
+        renderTrainingVideo();
+      }
+    });
+
+    trainingTrack.addEventListener('pointercancel', () => {
+      pointerStartX = null;
+      pointerId = null;
+      trainingTrack.classList.remove('is-dragging');
+    });
+
+    // Trackpad horizontal swipe support.
+    let lastWheelNavigation = 0;
+
+    trainingTrack.addEventListener('wheel', e => {
+      if (!trainingVideos.length) return;
+
+      const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY)
+        ? e.deltaX
+        : (e.shiftKey ? e.deltaY : 0);
+
+      if (Math.abs(horizontal) < 12) return;
+
+      const now = Date.now();
+      if (now - lastWheelNavigation < 350) {
+        e.preventDefault();
+        return;
+      }
+
+      if (horizontal > 0 && trainingIndex < trainingVideos.length - 1) {
+        lastWheelNavigation = now;
+        e.preventDefault();
+        stopEmbeddedPlayers();
+        trainingIndex += 1;
+        renderTrainingVideo();
+      } else if (horizontal < 0 && trainingIndex > 0) {
+        lastWheelNavigation = now;
+        e.preventDefault();
+        stopEmbeddedPlayers();
+        trainingIndex -= 1;
+        renderTrainingVideo();
+      }
+    }, { passive: false });
 
     trainingTrack.addEventListener('touchend', e => {
       if (touchStartX == null || !trainingVideos.length) return;

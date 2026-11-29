@@ -373,3 +373,103 @@
     font-size:12px;
   }
 }
+
+
+/* ===== Training Reels preview rail + desktop gesture support ===== */
+
+.training-reel-viewport{
+  user-select:none;
+  -webkit-user-select:none;
+  cursor:grab;
+}
+
+.training-reel-viewport.is-dragging{
+  cursor:grabbing;
+}
+
+.training-preview-strip{
+  width:min(100%,620px);
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  scroll-snap-type:x proximity;
+  scrollbar-width:none;
+  padding:12px 3px 3px;
+  margin-top:4px;
+}
+
+.training-preview-strip::-webkit-scrollbar{
+  display:none;
+}
+
+.training-preview{
+  flex:0 0 52px;
+  width:52px;
+  height:74px;
+  padding:0;
+  border:2px solid transparent;
+  border-radius:10px;
+  overflow:hidden;
+  background:#171717;
+  opacity:.55;
+  cursor:pointer;
+  scroll-snap-align:center;
+  transition:opacity .18s ease,border-color .18s ease,transform .18s ease;
+}
+
+.training-preview:hover{
+  opacity:.86;
+  transform:translateY(-1px);
+}
+
+.training-preview.active{
+  opacity:1;
+  border-color:#fff;
+}
+
+.training-preview img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* The desktop store artwork should display in full, not be center-cropped. */
+@media(min-width:901px){
+  .store-image-link{
+    height:auto!important;
+    max-height:none!important;
+    overflow:hidden;
+  }
+
+  .store-image-link img{
+    width:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    object-fit:contain!important;
+    object-position:center!important;
+  }
+
+  .store-card{
+    max-width:none!important;
+  }
+
+  .training-reels-shell{
+    min-height:0;
+  }
+}
+
+@media(max-width:600px){
+  .training-preview-strip{
+    width:min(100%,360px);
+    gap:7px;
+  }
+
+  .training-preview{
+    flex-basis:44px;
+    width:44px;
+    height:64px;
+    border-radius:8px;
+  }
+}

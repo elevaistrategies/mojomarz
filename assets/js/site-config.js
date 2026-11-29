@@ -16,7 +16,7 @@ window.MOJO_CONFIG = {
 
     // Display labels. The data sources underneath are YouTube's Videos and Shorts tabs.
     dunkLabel: '🏀 Dunk Videos',
-    trainingLabel: '💪 Training Videos'
+    trainingLabel: '💪 Training Reels'
   },
 
   elfsight: {
