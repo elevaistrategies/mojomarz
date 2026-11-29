@@ -187,8 +187,25 @@
 
       renderChannel(data.channel);
 
-      dunkVideos = Array.isArray(data.dunkVideos) ? data.dunkVideos : [];
-      trainingVideos = Array.isArray(data.trainingVideos) ? data.trainingVideos : [];
+      // New schema: YouTube Videos tab + Shorts tab.
+      // Backward compatibility: if GitHub Pages deploys before the refreshed
+      // youtube.json commit lands, keep the legacy videos visible as Dunk Videos
+      // rather than rendering an empty widget.
+      if (Array.isArray(data.dunkVideos) || Array.isArray(data.trainingVideos)) {
+        dunkVideos = Array.isArray(data.dunkVideos) ? data.dunkVideos : [];
+        trainingVideos = Array.isArray(data.trainingVideos) ? data.trainingVideos : [];
+      } else if (Array.isArray(data.videos)) {
+        dunkVideos = data.videos;
+        trainingVideos = [];
+
+        if (status) {
+          status.textContent =
+            'Using legacy YouTube data until the next sync finishes.';
+        }
+      } else {
+        dunkVideos = [];
+        trainingVideos = [];
+      }
 
       renderDunkVideos();
       renderTrainingVideo();
