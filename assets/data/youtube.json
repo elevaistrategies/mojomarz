@@ -1,5 +1,11 @@
 {
-  "updatedAt": "2026-11-29T22:43:23.151631+00:00",
+  "updatedAt": "2026-11-29T23:16:11.392633+00:00",
+  "classification": {
+    "strategy": "youtube-channel-tabs",
+    "videosSource": "https://www.youtube.com/@MojoMarz8/videos",
+    "shortsSource": "https://www.youtube.com/@MojoMarz8/shorts",
+    "note": "Dunk Videos come from YouTube's Videos tab. Training Videos come from YouTube's Shorts tab."
+  },
   "channel": {
     "id": "UC5SNNCPscaSFbY1QgKlY7jA",
     "handle": "@MojoMarz8",
@@ -7,107 +13,503 @@
     "description": "Hybrid Athlete 🌏🏋🏽‍♂️🤸🏽‍♂️",
     "descriptionShort": "Hybrid Athlete 🌏🏋🏽‍♂️🤸🏽‍♂️",
     "avatar": "https://yt3.ggpht.com/MeQG97TWFX-ZfcQ3Syx5jHE0eJxPhuMXPmXJU8u3ihnSX6EmuoXnyMD-EgMWYr9Hx43ox__dLQ=s800-c-k-c0x00ffffff-no-rj",
-    "url": "https://www.youtube.com/MojoMarz8",
+    "url": "https://www.youtube.com/@MojoMarz8",
     "subscribers": 12300,
     "videoCount": 133,
     "views": 250531
   },
-  "videos": [
+  "dunkVideos": [
     {
       "id": "dwcqRlb1DqU",
+      "kind": "video",
       "title": "📽🏀 Session 116: Atonement 🔥🛠️",
       "thumbnail": "https://i.ytimg.com/vi/dwcqRlb1DqU/maxresdefault.jpg",
       "publishedAt": "2026-01-10T21:25:35Z",
       "views": 3221,
-      "url": "https://www.youtube.com/watch?v=dwcqRlb1DqU"
-    },
-    {
-      "id": "cmw97cLMPuk",
-      "title": "🏋🏽‍♂️OS-175 #Weightlifting#Squat#workout #StrengthTraining#fitness #progress#fitness#Exercise#love",
-      "thumbnail": "https://i.ytimg.com/vi/cmw97cLMPuk/maxresdefault.jpg",
-      "publishedAt": "2025-12-26T22:00:44Z",
-      "views": 11,
-      "url": "https://www.youtube.com/watch?v=cmw97cLMPuk"
+      "url": "https://www.youtube.com/watch?v=dwcqRlb1DqU",
+      "shortsUrl": "https://www.youtube.com/shorts/dwcqRlb1DqU"
     },
     {
       "id": "2ZxEqCtgnro",
+      "kind": "video",
       "title": "📽🏀 Session 115: Sui Generis 🧬👑",
       "thumbnail": "https://i.ytimg.com/vi/2ZxEqCtgnro/maxresdefault.jpg",
       "publishedAt": "2025-12-20T06:57:30Z",
       "views": 4530,
-      "url": "https://www.youtube.com/watch?v=2ZxEqCtgnro"
-    },
-    {
-      "id": "uAIs3T7aRLg",
-      "title": "🏋🏽‍♂️BP-225/S-405 #Weightlifting#Bodybuilding #StrengthTraining #FitLife #Workout #Fitness #Exercise",
-      "thumbnail": "https://i.ytimg.com/vi/uAIs3T7aRLg/maxresdefault.jpg",
-      "publishedAt": "2025-12-19T22:01:08Z",
-      "views": 699,
-      "url": "https://www.youtube.com/watch?v=uAIs3T7aRLg"
-    },
-    {
-      "id": "KyZHJtAW5yE",
-      "title": "💪 Pushups #Calisthenics #Bodybuilding#Workout #StrengthTraining #FitLife #Workout #Fitness #Exercise",
-      "thumbnail": "https://i.ytimg.com/vi/KyZHJtAW5yE/maxresdefault.jpg",
-      "publishedAt": "2025-12-12T22:00:19Z",
-      "views": 15,
-      "url": "https://www.youtube.com/watch?v=KyZHJtAW5yE"
-    },
-    {
-      "id": "6DVFy8OGyko",
-      "title": "🏃‍♂️💨 Run #Weightlifting #Runner #StrengthTraining #FitLife #Workout #Fitness #Exercise #Running",
-      "thumbnail": "https://i.ytimg.com/vi/6DVFy8OGyko/maxresdefault.jpg",
-      "publishedAt": "2025-12-05T22:00:06Z",
-      "views": 76,
-      "url": "https://www.youtube.com/watch?v=6DVFy8OGyko"
-    },
-    {
-      "id": "3dsmOTvgznI",
-      "title": "🏋🏽‍♂️CP-185 #Weightlifting#Bodybuilding #StrengthTraining #FitLife #Workout #Fitness #Exercise #lift",
-      "thumbnail": "https://i.ytimg.com/vi/3dsmOTvgznI/maxresdefault.jpg",
-      "publishedAt": "2025-11-28T22:00:12Z",
-      "views": 72,
-      "url": "https://www.youtube.com/watch?v=3dsmOTvgznI"
-    },
-    {
-      "id": "6n7EcK96fEE",
-      "title": "👐HandWalks#Weightlifting#Bodybuilding #StrengthTraining #FitLife #Workout #Fitness #Exercise #Hands",
-      "thumbnail": "https://i.ytimg.com/vi/6n7EcK96fEE/maxresdefault.jpg",
-      "publishedAt": "2025-11-21T22:00:05Z",
-      "views": 111,
-      "url": "https://www.youtube.com/watch?v=6n7EcK96fEE"
+      "url": "https://www.youtube.com/watch?v=2ZxEqCtgnro",
+      "shortsUrl": "https://www.youtube.com/shorts/2ZxEqCtgnro"
     },
     {
       "id": "X1ms7E6laj8",
+      "kind": "video",
       "title": "📽🏀 Session 105: Multitudinous ♾️🌊",
       "thumbnail": "https://i.ytimg.com/vi/X1ms7E6laj8/maxresdefault.jpg",
       "publishedAt": "2025-11-18T03:29:46Z",
       "views": 879,
-      "url": "https://www.youtube.com/watch?v=X1ms7E6laj8"
-    },
-    {
-      "id": "MnAlvfvruJU",
-      "title": "🏋🏽‍♂️ CP-215 #Weightlifting#Bodybuilding #StrengthTraining #FitLife #Workout #Fitness #Exercise",
-      "thumbnail": "https://i.ytimg.com/vi/MnAlvfvruJU/maxresdefault.jpg",
-      "publishedAt": "2025-11-14T22:00:18Z",
-      "views": 668,
-      "url": "https://www.youtube.com/watch?v=MnAlvfvruJU"
+      "url": "https://www.youtube.com/watch?v=X1ms7E6laj8",
+      "shortsUrl": "https://www.youtube.com/shorts/X1ms7E6laj8"
     },
     {
       "id": "MCR5AWNNduQ",
+      "kind": "video",
       "title": "📽🏀 Session 114: ReVitalize ✨️🔋",
       "thumbnail": "https://i.ytimg.com/vi/MCR5AWNNduQ/maxresdefault.jpg",
       "publishedAt": "2025-11-13T23:38:16Z",
       "views": 5426,
-      "url": "https://www.youtube.com/watch?v=MCR5AWNNduQ"
+      "url": "https://www.youtube.com/watch?v=MCR5AWNNduQ",
+      "shortsUrl": "https://www.youtube.com/shorts/MCR5AWNNduQ"
+    },
+    {
+      "id": "maOxX2b0EfE",
+      "kind": "video",
+      "title": "📽🏀 Session 113: Reminiscence 🕰🌙",
+      "thumbnail": "https://i.ytimg.com/vi/maOxX2b0EfE/maxresdefault.jpg",
+      "publishedAt": "2025-11-04T21:05:32Z",
+      "views": 3028,
+      "url": "https://www.youtube.com/watch?v=maOxX2b0EfE",
+      "shortsUrl": "https://www.youtube.com/shorts/maOxX2b0EfE"
+    },
+    {
+      "id": "EgJoIPitlPQ",
+      "kind": "video",
+      "title": "📽🏀 Session 112: Monumental 🗿🐘",
+      "thumbnail": "https://i.ytimg.com/vi/EgJoIPitlPQ/maxresdefault.jpg",
+      "publishedAt": "2025-10-16T19:14:52Z",
+      "views": 6401,
+      "url": "https://www.youtube.com/watch?v=EgJoIPitlPQ",
+      "shortsUrl": "https://www.youtube.com/shorts/EgJoIPitlPQ"
+    },
+    {
+      "id": "bKxE11Q6IIg",
+      "kind": "video",
+      "title": "📽🏀 Session 111: Marvel 🦸‍♂️✨",
+      "thumbnail": "https://i.ytimg.com/vi/bKxE11Q6IIg/maxresdefault.jpg",
+      "publishedAt": "2025-10-15T01:32:11Z",
+      "views": 5624,
+      "url": "https://www.youtube.com/watch?v=bKxE11Q6IIg",
+      "shortsUrl": "https://www.youtube.com/shorts/bKxE11Q6IIg"
+    },
+    {
+      "id": "8Z39Zj9F2ws",
+      "kind": "video",
+      "title": "📽🏀 Session 110: Seraphic 😇🪽✨️",
+      "thumbnail": "https://i.ytimg.com/vi/8Z39Zj9F2ws/maxresdefault.jpg",
+      "publishedAt": "2025-10-13T13:08:52Z",
+      "views": 5069,
+      "url": "https://www.youtube.com/watch?v=8Z39Zj9F2ws",
+      "shortsUrl": "https://www.youtube.com/shorts/8Z39Zj9F2ws"
+    },
+    {
+      "id": "3kaJ0Rsqaug",
+      "kind": "video",
+      "title": "📽🏀 Session 109: Sonder 🌏👁",
+      "thumbnail": "https://i.ytimg.com/vi/3kaJ0Rsqaug/maxresdefault.jpg",
+      "publishedAt": "2025-10-10T12:45:03Z",
+      "views": 3573,
+      "url": "https://www.youtube.com/watch?v=3kaJ0Rsqaug",
+      "shortsUrl": "https://www.youtube.com/shorts/3kaJ0Rsqaug"
+    },
+    {
+      "id": "-19I8LhhJ0Y",
+      "kind": "video",
+      "title": "📽🏀 Session 108: Benediction 🌹📜",
+      "thumbnail": "https://i.ytimg.com/vi/-19I8LhhJ0Y/maxresdefault.jpg",
+      "publishedAt": "2025-09-23T17:33:47Z",
+      "views": 2592,
+      "url": "https://www.youtube.com/watch?v=-19I8LhhJ0Y",
+      "shortsUrl": "https://www.youtube.com/shorts/-19I8LhhJ0Y"
+    },
+    {
+      "id": "tII6O5RFvjs",
+      "kind": "video",
+      "title": "📽🏀 Session 107: Renaissance 🎨🖌",
+      "thumbnail": "https://i.ytimg.com/vi/tII6O5RFvjs/maxresdefault.jpg",
+      "publishedAt": "2025-09-17T05:13:08Z",
+      "views": 2061,
+      "url": "https://www.youtube.com/watch?v=tII6O5RFvjs",
+      "shortsUrl": "https://www.youtube.com/shorts/tII6O5RFvjs"
+    },
+    {
+      "id": "90mvL4y6jpg",
+      "kind": "video",
+      "title": "📽🏀 Session 104: Surmount 🧗‍♂️⛰️",
+      "thumbnail": "https://i.ytimg.com/vi/90mvL4y6jpg/maxresdefault.jpg",
+      "publishedAt": "2025-09-08T22:21:05Z",
+      "views": 1480,
+      "url": "https://www.youtube.com/watch?v=90mvL4y6jpg",
+      "shortsUrl": "https://www.youtube.com/shorts/90mvL4y6jpg"
+    },
+    {
+      "id": "62FUY9OR_SU",
+      "kind": "video",
+      "title": "📽🏀 Session 103: Credence 🤝🏾✨️",
+      "thumbnail": "https://i.ytimg.com/vi/62FUY9OR_SU/maxresdefault.jpg",
+      "publishedAt": "2025-08-21T05:00:11Z",
+      "views": 898,
+      "url": "https://www.youtube.com/watch?v=62FUY9OR_SU",
+      "shortsUrl": "https://www.youtube.com/shorts/62FUY9OR_SU"
+    },
+    {
+      "id": "Q6J3gvkZh00",
+      "kind": "video",
+      "title": "📽🏀 Session 102: Heirloom🏺🪙",
+      "thumbnail": "https://i.ytimg.com/vi/Q6J3gvkZh00/maxresdefault.jpg",
+      "publishedAt": "2025-08-01T00:35:10Z",
+      "views": 2466,
+      "url": "https://www.youtube.com/watch?v=Q6J3gvkZh00",
+      "shortsUrl": "https://www.youtube.com/shorts/Q6J3gvkZh00"
+    },
+    {
+      "id": "P7vYzxvmswo",
+      "kind": "video",
+      "title": "📽🏀 Session 101: Remedy 💊🏨",
+      "thumbnail": "https://i.ytimg.com/vi/P7vYzxvmswo/maxresdefault.jpg",
+      "publishedAt": "2025-07-29T21:46:48Z",
+      "views": 2330,
+      "url": "https://www.youtube.com/watch?v=P7vYzxvmswo",
+      "shortsUrl": "https://www.youtube.com/shorts/P7vYzxvmswo"
+    },
+    {
+      "id": "del3NzcMpNI",
+      "kind": "video",
+      "title": "📽🏀 Session 100: Centennial 💯🎉 | Mojo Dunk Sessionz – Basketball Dunk Montage",
+      "thumbnail": "https://i.ytimg.com/vi/del3NzcMpNI/maxresdefault.jpg",
+      "publishedAt": "2025-07-27T00:40:09Z",
+      "views": 2510,
+      "url": "https://www.youtube.com/watch?v=del3NzcMpNI",
+      "shortsUrl": "https://www.youtube.com/shorts/del3NzcMpNI"
+    },
+    {
+      "id": "dCrPnbxzQmc",
+      "kind": "video",
+      "title": "📽🏀 Session 99: Zealot 🛡️⚔️",
+      "thumbnail": "https://i.ytimg.com/vi/dCrPnbxzQmc/maxresdefault.jpg",
+      "publishedAt": "2025-07-22T15:53:51Z",
+      "views": 3020,
+      "url": "https://www.youtube.com/watch?v=dCrPnbxzQmc",
+      "shortsUrl": "https://www.youtube.com/shorts/dCrPnbxzQmc"
+    },
+    {
+      "id": "o32MCa7JeK4",
+      "kind": "video",
+      "title": "📽🏀 Session 98: Arcane 🌗🕯",
+      "thumbnail": "https://i.ytimg.com/vi/o32MCa7JeK4/maxresdefault.jpg",
+      "publishedAt": "2025-07-17T16:39:48Z",
+      "views": 1031,
+      "url": "https://www.youtube.com/watch?v=o32MCa7JeK4",
+      "shortsUrl": "https://www.youtube.com/shorts/o32MCa7JeK4"
+    },
+    {
+      "id": "JzFhOr2k58o",
+      "kind": "video",
+      "title": "📽🏀 Session 97: Candid 🪞🤝🏾",
+      "thumbnail": "https://i.ytimg.com/vi/JzFhOr2k58o/maxresdefault.jpg",
+      "publishedAt": "2025-07-15T19:34:42Z",
+      "views": 2501,
+      "url": "https://www.youtube.com/watch?v=JzFhOr2k58o",
+      "shortsUrl": "https://www.youtube.com/shorts/JzFhOr2k58o"
+    },
+    {
+      "id": "EiMWcT1xZuM",
+      "kind": "video",
+      "title": "📽🏀 Session 96: Transcendence 🕊✨️🧘‍♂️",
+      "thumbnail": "https://i.ytimg.com/vi/EiMWcT1xZuM/maxresdefault.jpg",
+      "publishedAt": "2025-07-10T17:08:54Z",
+      "views": 3248,
+      "url": "https://www.youtube.com/watch?v=EiMWcT1xZuM",
+      "shortsUrl": "https://www.youtube.com/shorts/EiMWcT1xZuM"
+    },
+    {
+      "id": "kw5c2kMZayk",
+      "kind": "video",
+      "title": "📽🏀 Session 95: Bungalow 🏡🧶",
+      "thumbnail": "https://i.ytimg.com/vi/kw5c2kMZayk/maxresdefault.jpg",
+      "publishedAt": "2025-07-08T21:59:48Z",
+      "views": 2904,
+      "url": "https://www.youtube.com/watch?v=kw5c2kMZayk",
+      "shortsUrl": "https://www.youtube.com/shorts/kw5c2kMZayk"
+    },
+    {
+      "id": "K1pA4LGZ3Ik",
+      "kind": "video",
+      "title": "📽🏀 Session 94: Boomerang 🪃💥",
+      "thumbnail": "https://i.ytimg.com/vi/K1pA4LGZ3Ik/maxresdefault.jpg",
+      "publishedAt": "2025-07-02T15:31:57Z",
+      "views": 356,
+      "url": "https://www.youtube.com/watch?v=K1pA4LGZ3Ik",
+      "shortsUrl": "https://www.youtube.com/shorts/K1pA4LGZ3Ik"
+    },
+    {
+      "id": "DM1OYGGVDaA",
+      "kind": "video",
+      "title": "📽🏀 Session 93: Resplendent ⚘️✨️",
+      "thumbnail": "https://i.ytimg.com/vi/DM1OYGGVDaA/maxresdefault.jpg",
+      "publishedAt": "2025-07-01T18:41:43Z",
+      "views": 2987,
+      "url": "https://www.youtube.com/watch?v=DM1OYGGVDaA",
+      "shortsUrl": "https://www.youtube.com/shorts/DM1OYGGVDaA"
+    },
+    {
+      "id": "3mr4hWy_C0U",
+      "kind": "video",
+      "title": "📽🏀 Session 92: Manifest 🪄💨",
+      "thumbnail": "https://i.ytimg.com/vi/3mr4hWy_C0U/maxresdefault.jpg",
+      "publishedAt": "2025-06-25T22:22:20Z",
+      "views": 3150,
+      "url": "https://www.youtube.com/watch?v=3mr4hWy_C0U",
+      "shortsUrl": "https://www.youtube.com/shorts/3mr4hWy_C0U"
+    },
+    {
+      "id": "Txmz5lL8MO0",
+      "kind": "video",
+      "title": "📽🏀 Session 91: Ameliorate 🛠🚧🛠",
+      "thumbnail": "https://i.ytimg.com/vi/Txmz5lL8MO0/maxresdefault.jpg",
+      "publishedAt": "2025-06-17T16:53:02Z",
+      "views": 3541,
+      "url": "https://www.youtube.com/watch?v=Txmz5lL8MO0",
+      "shortsUrl": "https://www.youtube.com/shorts/Txmz5lL8MO0"
+    },
+    {
+      "id": "3ChxCAchQOw",
+      "kind": "video",
+      "title": "📽🏀 Session 90: Cerulean 💙💠💙",
+      "thumbnail": "https://i.ytimg.com/vi/3ChxCAchQOw/maxresdefault.jpg",
+      "publishedAt": "2025-06-05T17:39:25Z",
+      "views": 3677,
+      "url": "https://www.youtube.com/watch?v=3ChxCAchQOw",
+      "shortsUrl": "https://www.youtube.com/shorts/3ChxCAchQOw"
+    },
+    {
+      "id": "8L71FL4Y1Jc",
+      "kind": "video",
+      "title": "📽🏀 Session 89: Asylum 🕌 🪖",
+      "thumbnail": "https://i.ytimg.com/vi/8L71FL4Y1Jc/maxresdefault.jpg",
+      "publishedAt": "2025-06-03T18:04:52Z",
+      "views": 2189,
+      "url": "https://www.youtube.com/watch?v=8L71FL4Y1Jc",
+      "shortsUrl": "https://www.youtube.com/shorts/8L71FL4Y1Jc"
+    },
+    {
+      "id": "HsCtWApiB5E",
+      "kind": "video",
+      "title": "📽🏀 Session 88: Odyssey 🚢🚞",
+      "thumbnail": "https://i.ytimg.com/vi/HsCtWApiB5E/maxresdefault.jpg",
+      "publishedAt": "2025-05-31T05:43:21Z",
+      "views": 2631,
+      "url": "https://www.youtube.com/watch?v=HsCtWApiB5E",
+      "shortsUrl": "https://www.youtube.com/shorts/HsCtWApiB5E"
+    },
+    {
+      "id": "nufsPHVCJak",
+      "kind": "video",
+      "title": "📽🏀 Session 87: Recherché 💎🍀",
+      "thumbnail": "https://i.ytimg.com/vi/nufsPHVCJak/maxresdefault.jpg",
+      "publishedAt": "2025-05-30T07:32:36Z",
+      "views": 3066,
+      "url": "https://www.youtube.com/watch?v=nufsPHVCJak",
+      "shortsUrl": "https://www.youtube.com/shorts/nufsPHVCJak"
+    },
+    {
+      "id": "XEYreAv4FmI",
+      "kind": "video",
+      "title": "📽🏀 Session 86: Bespoke 🎨🧬",
+      "thumbnail": "https://i.ytimg.com/vi/XEYreAv4FmI/maxresdefault.jpg",
+      "publishedAt": "2025-05-21T12:18:16Z",
+      "views": 3222,
+      "url": "https://www.youtube.com/watch?v=XEYreAv4FmI",
+      "shortsUrl": "https://www.youtube.com/shorts/XEYreAv4FmI"
+    }
+  ],
+  "trainingVideos": [
+    {
+      "id": "cmw97cLMPuk",
+      "kind": "short",
+      "title": "🏋🏽‍♂️OS-175 #Weightlifting#Squat#workout #StrengthTraining#fitness #progress#fitness#Exercise#love",
+      "thumbnail": "https://i.ytimg.com/vi/cmw97cLMPuk/maxresdefault.jpg",
+      "publishedAt": "2025-12-26T22:00:44Z",
+      "views": 11,
+      "url": "https://www.youtube.com/watch?v=cmw97cLMPuk",
+      "shortsUrl": "https://www.youtube.com/shorts/cmw97cLMPuk"
+    },
+    {
+      "id": "uAIs3T7aRLg",
+      "kind": "short",
+      "title": "🏋🏽‍♂️BP-225/S-405 #Weightlifting#Bodybuilding #StrengthTraining #FitLife #Workout #Fitness #Exercise",
+      "thumbnail": "https://i.ytimg.com/vi/uAIs3T7aRLg/maxresdefault.jpg",
+      "publishedAt": "2025-12-19T22:01:08Z",
+      "views": 699,
+      "url": "https://www.youtube.com/watch?v=uAIs3T7aRLg",
+      "shortsUrl": "https://www.youtube.com/shorts/uAIs3T7aRLg"
+    },
+    {
+      "id": "KyZHJtAW5yE",
+      "kind": "short",
+      "title": "💪 Pushups #Calisthenics #Bodybuilding#Workout #StrengthTraining #FitLife #Workout #Fitness #Exercise",
+      "thumbnail": "https://i.ytimg.com/vi/KyZHJtAW5yE/maxresdefault.jpg",
+      "publishedAt": "2025-12-12T22:00:19Z",
+      "views": 15,
+      "url": "https://www.youtube.com/watch?v=KyZHJtAW5yE",
+      "shortsUrl": "https://www.youtube.com/shorts/KyZHJtAW5yE"
+    },
+    {
+      "id": "6DVFy8OGyko",
+      "kind": "short",
+      "title": "🏃‍♂️💨 Run #Weightlifting #Runner #StrengthTraining #FitLife #Workout #Fitness #Exercise #Running",
+      "thumbnail": "https://i.ytimg.com/vi/6DVFy8OGyko/maxresdefault.jpg",
+      "publishedAt": "2025-12-05T22:00:06Z",
+      "views": 76,
+      "url": "https://www.youtube.com/watch?v=6DVFy8OGyko",
+      "shortsUrl": "https://www.youtube.com/shorts/6DVFy8OGyko"
+    },
+    {
+      "id": "3dsmOTvgznI",
+      "kind": "short",
+      "title": "🏋🏽‍♂️CP-185 #Weightlifting#Bodybuilding #StrengthTraining #FitLife #Workout #Fitness #Exercise #lift",
+      "thumbnail": "https://i.ytimg.com/vi/3dsmOTvgznI/maxresdefault.jpg",
+      "publishedAt": "2025-11-28T22:00:12Z",
+      "views": 72,
+      "url": "https://www.youtube.com/watch?v=3dsmOTvgznI",
+      "shortsUrl": "https://www.youtube.com/shorts/3dsmOTvgznI"
+    },
+    {
+      "id": "6n7EcK96fEE",
+      "kind": "short",
+      "title": "👐HandWalks#Weightlifting#Bodybuilding #StrengthTraining #FitLife #Workout #Fitness #Exercise #Hands",
+      "thumbnail": "https://i.ytimg.com/vi/6n7EcK96fEE/maxresdefault.jpg",
+      "publishedAt": "2025-11-21T22:00:05Z",
+      "views": 111,
+      "url": "https://www.youtube.com/watch?v=6n7EcK96fEE",
+      "shortsUrl": "https://www.youtube.com/shorts/6n7EcK96fEE"
+    },
+    {
+      "id": "MnAlvfvruJU",
+      "kind": "short",
+      "title": "🏋🏽‍♂️ CP-215 #Weightlifting#Bodybuilding #StrengthTraining #FitLife #Workout #Fitness #Exercise",
+      "thumbnail": "https://i.ytimg.com/vi/MnAlvfvruJU/maxresdefault.jpg",
+      "publishedAt": "2025-11-14T22:00:18Z",
+      "views": 668,
+      "url": "https://www.youtube.com/watch?v=MnAlvfvruJU",
+      "shortsUrl": "https://www.youtube.com/shorts/MnAlvfvruJU"
     },
     {
       "id": "PDUe7RSCAZY",
+      "kind": "short",
       "title": "🏋🏽‍♂️ S-405 #Weightlifting#Bodybuilding #StrengthTraining #FitLife #Workout #Fitness #Exercise",
       "thumbnail": "https://i.ytimg.com/vi/PDUe7RSCAZY/maxresdefault.jpg",
       "publishedAt": "2025-11-07T22:00:34Z",
       "views": 1282,
-      "url": "https://www.youtube.com/watch?v=PDUe7RSCAZY"
+      "url": "https://www.youtube.com/watch?v=PDUe7RSCAZY",
+      "shortsUrl": "https://www.youtube.com/shorts/PDUe7RSCAZY"
+    },
+    {
+      "id": "AKYPvBJqnwc",
+      "kind": "short",
+      "title": "🏋🏽‍♂️ CP-185/S-325 #Weightlifting#Bodybuilding #StrengthTraining#FitLife #Workout #Fitness #Exercise",
+      "thumbnail": "https://i.ytimg.com/vi/AKYPvBJqnwc/maxresdefault.jpg",
+      "publishedAt": "2025-08-06T14:25:58Z",
+      "views": 225,
+      "url": "https://www.youtube.com/watch?v=AKYPvBJqnwc",
+      "shortsUrl": "https://www.youtube.com/shorts/AKYPvBJqnwc"
+    },
+    {
+      "id": "GAYnO8_wAlU",
+      "kind": "short",
+      "title": "🏋🏽‍♂️ S-325/CP-145 #Weightlifting#Bodybuilding #StrengthTraining#FitLife #Workout #Fitness #Exercise",
+      "thumbnail": "https://i.ytimg.com/vi/GAYnO8_wAlU/maxresdefault.jpg",
+      "publishedAt": "2025-08-02T12:09:18Z",
+      "views": 338,
+      "url": "https://www.youtube.com/watch?v=GAYnO8_wAlU",
+      "shortsUrl": "https://www.youtube.com/shorts/GAYnO8_wAlU"
+    },
+    {
+      "id": "W0_8WjbJI8A",
+      "kind": "short",
+      "title": "🏋🏽‍♂️ FS-225/OS-155",
+      "thumbnail": "https://i.ytimg.com/vi/W0_8WjbJI8A/maxresdefault.jpg",
+      "publishedAt": "2025-08-01T14:03:29Z",
+      "views": 247,
+      "url": "https://www.youtube.com/watch?v=W0_8WjbJI8A",
+      "shortsUrl": "https://www.youtube.com/shorts/W0_8WjbJI8A"
+    },
+    {
+      "id": "qmF8lzemBdY",
+      "kind": "short",
+      "title": "Best Advice? 🧠",
+      "thumbnail": "https://i.ytimg.com/vi/qmF8lzemBdY/maxresdefault.jpg",
+      "publishedAt": "2025-07-25T12:01:44Z",
+      "views": 231,
+      "url": "https://www.youtube.com/watch?v=qmF8lzemBdY",
+      "shortsUrl": "https://www.youtube.com/shorts/qmF8lzemBdY"
+    },
+    {
+      "id": "tODIQrnNDVk",
+      "kind": "short",
+      "title": "🏋🏽‍♂️ FS-225/DL-455 #Weightlifting#Bodybuilding #StrengthTraining #Fit #Workout #Fitness #Exercise",
+      "thumbnail": "https://i.ytimg.com/vi/tODIQrnNDVk/maxresdefault.jpg",
+      "publishedAt": "2025-07-24T10:55:08Z",
+      "views": 132,
+      "url": "https://www.youtube.com/watch?v=tODIQrnNDVk",
+      "shortsUrl": "https://www.youtube.com/shorts/tODIQrnNDVk"
+    },
+    {
+      "id": "FxzFs4zYAAI",
+      "kind": "short",
+      "title": "🏋🏽‍♂️ DL- 405 #Weightlifting#Bodybuilding #StrengthTraining #FitLife #Workout #Fitness #Exercise",
+      "thumbnail": "https://i.ytimg.com/vi/FxzFs4zYAAI/maxresdefault.jpg",
+      "publishedAt": "2025-07-23T18:28:37Z",
+      "views": 4516,
+      "url": "https://www.youtube.com/watch?v=FxzFs4zYAAI",
+      "shortsUrl": "https://www.youtube.com/shorts/FxzFs4zYAAI"
+    },
+    {
+      "id": "_2dre5SQ9xA",
+      "kind": "short",
+      "title": "#Dunk #Dunker #Basketball #VerticalJump #Hoops #SlamDunk #BallisLife #JumpHigher #Jump #Training #it",
+      "thumbnail": "https://i.ytimg.com/vi/_2dre5SQ9xA/maxresdefault.jpg",
+      "publishedAt": "2024-12-02T23:44:49Z",
+      "views": 44,
+      "url": "https://www.youtube.com/watch?v=_2dre5SQ9xA",
+      "shortsUrl": "https://www.youtube.com/shorts/_2dre5SQ9xA"
+    },
+    {
+      "id": "bO0CUqieydA",
+      "kind": "short",
+      "title": "#Dunk #Dunker #Basketball #VerticalJump #Hoops #SlamDunk #BallisLife #JumpHigher #Jump #Training #it",
+      "thumbnail": "https://i.ytimg.com/vi/bO0CUqieydA/maxresdefault.jpg",
+      "publishedAt": "2024-05-24T22:09:20Z",
+      "views": 628,
+      "url": "https://www.youtube.com/watch?v=bO0CUqieydA",
+      "shortsUrl": "https://www.youtube.com/shorts/bO0CUqieydA"
+    },
+    {
+      "id": "7ww7TLy4XmY",
+      "kind": "short",
+      "title": "#Dunk #Dunker #Basketball #Vertical #Hoops #SlamDunk #BasketballSkills #BallisLife #JumpHigher #Jump",
+      "thumbnail": "https://i.ytimg.com/vi/7ww7TLy4XmY/maxresdefault.jpg",
+      "publishedAt": "2024-05-17T20:18:14Z",
+      "views": 511,
+      "url": "https://www.youtube.com/watch?v=7ww7TLy4XmY",
+      "shortsUrl": "https://www.youtube.com/shorts/7ww7TLy4XmY"
+    },
+    {
+      "id": "aRYd72NmD4Q",
+      "kind": "short",
+      "title": "#Dunk #Dunker #Basketball #VerticalJump #Hoops  #BasketballSkills #BallisLife #Jump #highlight#sport",
+      "thumbnail": "https://i.ytimg.com/vi/aRYd72NmD4Q/maxresdefault.jpg",
+      "publishedAt": "2024-05-10T21:33:59Z",
+      "views": 79,
+      "url": "https://www.youtube.com/watch?v=aRYd72NmD4Q",
+      "shortsUrl": "https://www.youtube.com/shorts/aRYd72NmD4Q"
+    },
+    {
+      "id": "8WdE4GArloM",
+      "kind": "short",
+      "title": "Chef Mojo #basketball #dunkjourney #ballislife #dunkprogress #hoop #hooper #jump #verticaljump #ball",
+      "thumbnail": "https://i.ytimg.com/vi/8WdE4GArloM/maxresdefault.jpg",
+      "publishedAt": "2024-05-06T22:25:33Z",
+      "views": 552,
+      "url": "https://www.youtube.com/watch?v=8WdE4GArloM",
+      "shortsUrl": "https://www.youtube.com/shorts/8WdE4GArloM"
     }
   ]
 }
