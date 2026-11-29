@@ -22,61 +22,36 @@
 
           <div class="custom-channel-widget" data-custom-carousel hidden>
             <div class="channel-summary">
-              <img
-                class="channel-avatar"
-                data-channel-avatar
-                src="assets/images/logo.png"
-                alt="Mojo Marz YouTube">
+              <img class="channel-avatar" data-channel-avatar src="assets/images/logo.png" alt="Mojo Marz YouTube">
+              <div class="channel-stats" data-channel-stats>Loading YouTube channel…</div>
+              <div class="channel-tagline" data-channel-tagline>Hybrid Athlete 🌎🏋🏾‍♂️🤸🏾</div>
 
-              <div class="channel-stats" data-channel-stats>
-                Loading YouTube channel…
-              </div>
-
-              <div class="channel-tagline" data-channel-tagline>
-                Hybrid Athlete 🌎🏋🏾‍♂️🤸🏾
-              </div>
-
-              <a
-                class="youtube-subscribe"
-                data-channel-link
-                data-social="youtube"
-                href="#"
-                target="_blank"
-                rel="noopener">
+              <a class="youtube-subscribe" data-channel-link data-social="youtube" href="#" target="_blank" rel="noopener">
                 <span class="youtube-mark">▶</span>
                 <span>YouTube</span>
                 <span class="subscriber-pill" data-subscriber-count></span>
               </a>
             </div>
 
-            <div class="gallery-shell">
-              <button
-                class="gallery-nav gallery-nav-left"
-                type="button"
-                data-carousel-prev
-                aria-label="Previous videos">‹</button>
-
-              <div class="gallery-track" data-carousel-track></div>
-
-              <button
-                class="gallery-nav gallery-nav-right"
-                type="button"
-                data-carousel-next
-                aria-label="Next videos">›</button>
+            <div class="video-type-toggle" role="tablist" aria-label="Video type">
+              <button class="video-type-tab active" type="button" role="tab" aria-selected="true" data-video-type="dunk">🏀 Dunk Videos</button>
+              <button class="video-type-tab" type="button" role="tab" aria-selected="false" data-video-type="training">💪 Training Videos</button>
             </div>
 
-            <div
-              class="gallery-pagination"
-              data-carousel-pagination
-              aria-label="Video pages">
+            <div class="gallery-shell" data-dunk-gallery>
+              <button class="gallery-nav gallery-nav-left" type="button" data-dunk-prev aria-label="Previous dunk videos" hidden>‹</button>
+              <div class="gallery-track" data-dunk-track></div>
+              <button class="gallery-nav gallery-nav-right" type="button" data-dunk-next aria-label="Next dunk videos">›</button>
             </div>
 
-            <div
-              class="sr-only"
-              data-carousel-status
-              aria-live="polite">
-              Loading YouTube data…
+            <div class="training-reels-shell" data-training-gallery hidden>
+              <button class="reel-nav reel-nav-left" type="button" data-training-prev aria-label="Previous training video" hidden>‹</button>
+              <div class="training-reel-viewport" data-training-track></div>
+              <button class="reel-nav reel-nav-right" type="button" data-training-next aria-label="Next training video">›</button>
+              <div class="reel-counter" data-training-counter></div>
             </div>
+
+            <div class="sr-only" data-carousel-status aria-live="polite">Loading YouTube data…</div>
           </div>
 
           <div class="elfsight-container" data-elfsight-container hidden>
@@ -93,7 +68,6 @@
           <a href="shop.html" class="store-image-link" aria-label="Open the Mojo Marz store">
             <img data-config-image="fullCollection" alt="Mojo Marz store">
           </a>
-
           <div class="store-card-row">
             <a href="shop.html" class="store-card-title">🏪 Full Store <span>→</span></a>
             <a href="shop.html" class="store-view-all">View all</a>
@@ -101,6 +75,7 @@
         </article>
       </div>
     </section>
+
   </main>
 
   <div data-site-footer></div>

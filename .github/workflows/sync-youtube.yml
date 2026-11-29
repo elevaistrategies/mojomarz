@@ -21,11 +21,15 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install YouTube tab reader
+        run: python -m pip install --upgrade yt-dlp
+
       - name: Fetch YouTube channel data
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           YOUTUBE_HANDLE: '@MojoMarz8'
-          YOUTUBE_MAX_VIDEOS: '12'
+          YOUTUBE_MAX_VIDEOS: '30'
+          YOUTUBE_MAX_SHORTS: '30'
         run: python scripts/sync_youtube.py
 
       - name: Commit refreshed YouTube data

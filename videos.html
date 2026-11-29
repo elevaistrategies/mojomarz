@@ -3,49 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Dunk Videos | Mojo Marz</title>
-  <meta name="description" content="Mojo Marz dunk videos and highlights.">
+  <title>Videos | Mojo Marz</title>
+  <meta name="description" content="Mojo Marz — Hybrid Athlete. Videos and the Mojo Marz store.">
   <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/youtube-native-patch.css">
 </head>
 
 <body data-page="videos">
   <div data-site-header></div>
 
-  <main id="main">
-    <section class="section dark-gradient">
-      <div class="page-shell">
-        <p class="eyebrow">🎬 Videos</p>
-        <h1 class="page-title">🏀 Dunk Videos</h1>
-
+  <main id="main" class="home-main">
+    <section class="home-block video-home-block">
+      <div class="page-shell compact-shell">
         <div class="video-experience" data-video-experience>
-          <div class="custom-carousel" data-custom-carousel hidden>
-            <div class="custom-player-shell">
-              <div data-custom-player></div>
+
+          <div class="custom-channel-widget" data-custom-carousel hidden>
+            <div class="channel-summary">
+              <img class="channel-avatar" data-channel-avatar src="assets/images/logo.png" alt="Mojo Marz YouTube">
+              <div class="channel-stats" data-channel-stats>Loading YouTube channel…</div>
+              <div class="channel-tagline" data-channel-tagline>Hybrid Athlete 🌎🏋🏾‍♂️🤸🏾</div>
+
+              <a class="youtube-subscribe" data-channel-link data-social="youtube" href="#" target="_blank" rel="noopener">
+                <span class="youtube-mark">▶</span>
+                <span>YouTube</span>
+                <span class="subscriber-pill" data-subscriber-count></span>
+              </a>
             </div>
 
-            <div class="carousel-toolbar">
-              <div class="carousel-status" data-carousel-status>Loading Mojo Marz videos…</div>
-              <div class="carousel-controls" aria-label="Carousel controls">
-                <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Previous videos">←</button>
-                <button class="carousel-arrow" type="button" data-carousel-next aria-label="Next videos">→</button>
-              </div>
+            <div class="video-type-toggle" role="tablist" aria-label="Video type">
+              <button class="video-type-tab active" type="button" role="tab" aria-selected="true" data-video-type="dunk">🏀 Dunk Videos</button>
+              <button class="video-type-tab" type="button" role="tab" aria-selected="false" data-video-type="training">💪 Training Videos</button>
             </div>
 
-            <div class="carousel-track" data-carousel-track></div>
+            <div class="gallery-shell" data-dunk-gallery>
+              <button class="gallery-nav gallery-nav-left" type="button" data-dunk-prev aria-label="Previous dunk videos" hidden>‹</button>
+              <div class="gallery-track" data-dunk-track></div>
+              <button class="gallery-nav gallery-nav-right" type="button" data-dunk-next aria-label="Next dunk videos">›</button>
+            </div>
+
+            <div class="training-reels-shell" data-training-gallery hidden>
+              <button class="reel-nav reel-nav-left" type="button" data-training-prev aria-label="Previous training video" hidden>‹</button>
+              <div class="training-reel-viewport" data-training-track></div>
+              <button class="reel-nav reel-nav-right" type="button" data-training-next aria-label="Next training video">›</button>
+              <div class="reel-counter" data-training-counter></div>
+            </div>
+
+            <div class="sr-only" data-carousel-status aria-live="polite">Loading YouTube data…</div>
           </div>
 
           <div class="elfsight-container" data-elfsight-container hidden>
             <div data-elfsight-slot></div>
           </div>
-        </div>
 
-        <div class="button-row">
-          <a class="btn" data-social="youtube" target="_blank" rel="noopener">Open on YouTube</a>
-          <a class="btn secondary" href="training.html">💪 Training Videos</a>
         </div>
       </div>
     </section>
+
   </main>
 
   <div data-site-footer></div>

@@ -13,7 +13,10 @@ window.MOJO_CONFIG = {
   youtube: {
     handle: '@MojoMarz8',
     dataUrl: 'assets/data/youtube.json',
-    videosPerPage: 3
+
+    // Display labels. The data sources underneath are YouTube's Videos and Shorts tabs.
+    dunkLabel: '🏀 Dunk Videos',
+    trainingLabel: '💪 Training Videos'
   },
 
   elfsight: {

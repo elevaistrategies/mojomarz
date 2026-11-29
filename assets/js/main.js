@@ -146,24 +146,31 @@
     const tagline = root.querySelector('[data-channel-tagline]');
     const subCount = root.querySelector('[data-subscriber-count]');
     const channelLink = root.querySelector('[data-channel-link]');
-    const track = root.querySelector('[data-carousel-track]');
-    const pagination = root.querySelector('[data-carousel-pagination]');
-    const prev = root.querySelector('[data-carousel-prev]');
-    const next = root.querySelector('[data-carousel-next]');
+    const tabs = Array.from(root.querySelectorAll('[data-video-type]'));
+
+    const dunkGallery = root.querySelector('[data-dunk-gallery]');
+    const dunkTrack = root.querySelector('[data-dunk-track]');
+    const dunkPrev = root.querySelector('[data-dunk-prev]');
+    const dunkNext = root.querySelector('[data-dunk-next]');
+
+    const trainingGallery = root.querySelector('[data-training-gallery]');
+    const trainingTrack = root.querySelector('[data-training-track]');
+    const trainingCounter = root.querySelector('[data-training-counter]');
+    const trainingPrev = root.querySelector('[data-training-prev]');
+    const trainingNext = root.querySelector('[data-training-next]');
+
     const status = root.querySelector('[data-carousel-status]');
 
-    if (!track || !pagination) return;
+    if (!dunkTrack || !trainingTrack) return;
 
     const dataUrl =
       c.youtube && c.youtube.dataUrl
         ? c.youtube.dataUrl
         : 'assets/data/youtube.json';
 
-    const perPage =
-      Number(c.youtube && c.youtube.videosPerPage) || 3;
-
-    let data;
-    let page = 0;
+    let dunkVideos = [];
+    let trainingVideos = [];
+    let trainingIndex = 0;
 
     try {
       const response = await fetch(`${dataUrl}?v=${Date.now()}`, {
@@ -172,20 +179,57 @@
 
       if (!response.ok) throw new Error(`YouTube data HTTP ${response.status}`);
 
-      data = await response.json();
+      const data = await response.json();
 
-      if (!data || !data.channel || !Array.isArray(data.videos)) {
+      if (!data || !data.channel) {
         throw new Error('YouTube data is incomplete');
       }
 
       renderChannel(data.channel);
-      renderVideos();
+
+      dunkVideos = Array.isArray(data.dunkVideos) ? data.dunkVideos : [];
+      trainingVideos = Array.isArray(data.trainingVideos) ? data.trainingVideos : [];
+
+      renderDunkVideos();
+      renderTrainingVideo();
+      setActiveType('dunk');
 
       if (status) {
         status.textContent = `YouTube data updated ${formatUpdatedAt(data.updatedAt)}`;
       }
     } catch (error) {
       renderUnavailable();
+    }
+
+    tabs.forEach(tab => {
+      const type = tab.dataset.videoType;
+
+      if (type === 'dunk' && c.youtube && c.youtube.dunkLabel) {
+        tab.textContent = c.youtube.dunkLabel;
+      }
+
+      if (type === 'training' && c.youtube && c.youtube.trainingLabel) {
+        tab.textContent = c.youtube.trainingLabel;
+      }
+
+      tab.addEventListener('click', () => setActiveType(type));
+    });
+
+    function setActiveType(type) {
+      const activeType = type === 'training' ? 'training' : 'dunk';
+
+      stopEmbeddedPlayers();
+
+      tabs.forEach(tab => {
+        const active = tab.dataset.videoType === activeType;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      if (dunkGallery) dunkGallery.hidden = activeType !== 'dunk';
+      if (trainingGallery) trainingGallery.hidden = activeType !== 'training';
+
+      requestAnimationFrame(updateDunkArrowVisibility);
     }
 
     function renderChannel(channel) {
@@ -210,103 +254,182 @@
           'Mojo Marz';
       }
 
-      if (subCount) {
-        subCount.textContent = formatCompact(channel.subscribers);
-      }
-
-      if (channelLink && channel.url) {
-        channelLink.href = channel.url;
-      }
+      if (subCount) subCount.textContent = formatCompact(channel.subscribers);
+      if (channelLink && channel.url) channelLink.href = channel.url;
     }
 
-    function renderVideos() {
-      const videos = data.videos || [];
-      const totalPages = Math.max(1, Math.ceil(videos.length / perPage));
-      page = Math.max(0, Math.min(page, totalPages - 1));
+    function renderDunkVideos() {
+      if (!dunkVideos.length) {
+        dunkTrack.innerHTML = `
+          <div class="empty-video-state">
+            No videos found on the YouTube Videos tab.
+          </div>
+        `;
+        updateDunkArrowVisibility();
+        return;
+      }
 
-      const start = page * perPage;
-      const visible = videos.slice(start, start + perPage);
-
-      track.innerHTML = visible.map(video => `
-        <a
-          class="video-tile"
-          href="${escapeHtml(video.url)}"
-          target="_blank"
-          rel="noopener"
-          aria-label="Open ${escapeHtml(video.title)} on YouTube">
-          <span class="video-thumb-wrap">
-            <img
-              class="video-thumb"
-              src="${escapeHtml(video.thumbnail)}"
-              alt=""
-              loading="lazy">
-            <span class="video-play-badge" aria-hidden="true">▶</span>
-          </span>
+      dunkTrack.innerHTML = dunkVideos.map(video => `
+        <article class="video-tile">
+          ${videoMediaMarkup(video, false)}
 
           <span class="video-card-meta">
-            <span class="video-card-title">${escapeHtml(video.title)}</span>
+            <a
+              class="video-card-title video-title-link"
+              href="${escapeHtml(video.url)}"
+              target="_blank"
+              rel="noopener">
+              ${escapeHtml(video.title)}
+            </a>
             <span class="video-card-date">${formatDate(video.publishedAt)}</span>
             <span class="video-card-views">${formatCompact(video.views)} Views</span>
           </span>
-        </a>
+        </article>
       `).join('');
 
-      renderPagination(totalPages);
+      wireInlinePlayers(dunkTrack);
+      requestAnimationFrame(updateDunkArrowVisibility);
     }
 
-    function renderPagination(totalPages) {
-      pagination.innerHTML = '';
+    function renderTrainingVideo() {
+      if (!trainingVideos.length) {
+        trainingTrack.innerHTML = `
+          <div class="empty-video-state portrait-empty">
+            No videos found on the YouTube Shorts tab.
+          </div>
+        `;
 
-      const maxButtons = 4;
-      let start = Math.max(0, page - 1);
-      let end = Math.min(totalPages, start + maxButtons);
-
-      if (end - start < maxButtons) {
-        start = Math.max(0, end - maxButtons);
+        if (trainingCounter) trainingCounter.textContent = '';
+        if (trainingPrev) trainingPrev.hidden = true;
+        if (trainingNext) trainingNext.hidden = true;
+        return;
       }
 
-      for (let i = start; i < end; i++) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = `page-dot${i === page ? ' active' : ''}`;
-        b.textContent = String(i + 1);
-        b.setAttribute('aria-label', `Show video page ${i + 1}`);
-        b.addEventListener('click', () => {
-          page = i;
-          renderVideos();
+      trainingIndex = Math.max(0, Math.min(trainingIndex, trainingVideos.length - 1));
+      const video = trainingVideos[trainingIndex];
+
+      trainingTrack.innerHTML = `
+        <article class="training-reel-card">
+          ${videoMediaMarkup(video, true)}
+
+          <span class="training-reel-meta">
+            <a
+              class="training-reel-title video-title-link"
+              href="${escapeHtml(video.url)}"
+              target="_blank"
+              rel="noopener">
+              ${escapeHtml(video.title)}
+            </a>
+
+            <span class="training-reel-submeta">
+              ${formatDate(video.publishedAt)} · ${formatCompact(video.views)} Views
+            </span>
+          </span>
+        </article>
+      `;
+
+      wireInlinePlayers(trainingTrack);
+
+      if (trainingCounter) {
+        trainingCounter.textContent = `${trainingIndex + 1} / ${trainingVideos.length}`;
+      }
+
+      if (trainingPrev) trainingPrev.hidden = trainingIndex === 0;
+      if (trainingNext) trainingNext.hidden = trainingIndex === trainingVideos.length - 1;
+    }
+
+    function videoMediaMarkup(video, portrait) {
+      const mediaClass = portrait ? 'training-reel-media' : 'video-thumb-wrap';
+      const playClass = portrait ? 'training-reel-play' : 'video-play-badge';
+
+      return `
+        <button
+          class="${mediaClass} js-video-media"
+          type="button"
+          data-video-id="${escapeHtml(video.id)}"
+          data-video-title="${escapeHtml(video.title)}"
+          data-video-thumbnail="${escapeHtml(video.thumbnail)}"
+          data-portrait="${portrait ? 'true' : 'false'}"
+          aria-label="Play ${escapeHtml(video.title)} on this page">
+          <img
+            src="${escapeHtml(video.thumbnail)}"
+            alt=""
+            loading="lazy">
+          <span class="${playClass}" aria-hidden="true">▶</span>
+        </button>
+      `;
+    }
+
+    function wireInlinePlayers(scope) {
+      scope.querySelectorAll('.js-video-media').forEach(button => {
+        button.addEventListener('click', () => {
+          stopEmbeddedPlayers(button);
+
+          const id = button.dataset.videoId;
+          const title = button.dataset.videoTitle || 'YouTube video';
+
+          button.classList.add('is-playing');
+          button.innerHTML = `
+            <iframe
+              src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1"
+              title="${escapeHtml(title)}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          `;
         });
-        pagination.appendChild(b);
-      }
-
-      if (totalPages > end) {
-        const dots = document.createElement('span');
-        dots.className = 'pagination-ellipsis';
-        dots.textContent = '…';
-        pagination.appendChild(dots);
-      }
-
-      const nextButton = document.createElement('button');
-      nextButton.type = 'button';
-      nextButton.className = 'page-dot';
-      nextButton.textContent = '›';
-      nextButton.setAttribute('aria-label', 'Next video page');
-      nextButton.disabled = page >= totalPages - 1;
-      nextButton.addEventListener('click', () => {
-        if (page < totalPages - 1) {
-          page += 1;
-          renderVideos();
-        }
       });
-      pagination.appendChild(nextButton);
+    }
+
+    function stopEmbeddedPlayers(except) {
+      root.querySelectorAll('.js-video-media.is-playing').forEach(media => {
+        if (except && media === except) return;
+
+        const thumb = media.dataset.videoThumbnail || '';
+        const portrait = media.dataset.portrait === 'true';
+        const playClass = portrait ? 'training-reel-play' : 'video-play-badge';
+
+        media.classList.remove('is-playing');
+        media.innerHTML = `
+          <img src="${escapeHtml(thumb)}" alt="" loading="lazy">
+          <span class="${playClass}" aria-hidden="true">▶</span>
+        `;
+      });
+    }
+
+    function updateDunkArrowVisibility() {
+      if (!dunkTrack || !dunkPrev || !dunkNext) return;
+
+      const maxScroll = Math.max(0, dunkTrack.scrollWidth - dunkTrack.clientWidth);
+      const x = dunkTrack.scrollLeft;
+      const epsilon = 4;
+
+      dunkPrev.hidden = x <= epsilon;
+      dunkNext.hidden = maxScroll <= epsilon || x >= maxScroll - epsilon;
+    }
+
+    function scrollDunk(direction) {
+      const firstCard = dunkTrack.querySelector('.video-tile');
+      if (!firstCard) return;
+
+      stopEmbeddedPlayers();
+
+      const styles = getComputedStyle(dunkTrack);
+      const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
+      const amount = firstCard.getBoundingClientRect().width + gap;
+
+      dunkTrack.scrollBy({
+        left: direction * amount,
+        behavior: 'smooth'
+      });
     }
 
     function renderUnavailable() {
-      if (stats) stats.textContent = 'YouTube data sync not configured yet';
+      if (stats) stats.textContent = 'YouTube data unavailable';
       if (tagline) tagline.textContent = 'Hybrid Athlete 🌎🏋🏾‍♂️🤸🏾';
       if (subCount) subCount.textContent = '';
-      pagination.innerHTML = '';
 
-      track.innerHTML = `
+      dunkTrack.innerHTML = `
         <a
           class="video-tile fallback-tile"
           href="${escapeHtml(c.socials && c.socials.youtube ? c.socials.youtube : '#')}"
@@ -317,25 +440,68 @@
         </a>
       `;
 
-      if (status) status.textContent = 'YouTube sync needs setup.';
+      trainingTrack.innerHTML = '';
+
+      if (dunkPrev) dunkPrev.hidden = true;
+      if (dunkNext) dunkNext.hidden = true;
+      if (trainingPrev) trainingPrev.hidden = true;
+      if (trainingNext) trainingNext.hidden = true;
+
+      if (status) status.textContent = 'YouTube sync unavailable.';
     }
 
-    if (prev) {
-      prev.addEventListener('click', () => {
-        if (!data || !data.videos) return;
-        page = Math.max(0, page - 1);
-        renderVideos();
+    let dunkRaf = null;
+
+    dunkTrack.addEventListener('scroll', () => {
+      if (dunkRaf) cancelAnimationFrame(dunkRaf);
+      dunkRaf = requestAnimationFrame(updateDunkArrowVisibility);
+    }, { passive: true });
+
+    if (dunkPrev) dunkPrev.addEventListener('click', () => scrollDunk(-1));
+    if (dunkNext) dunkNext.addEventListener('click', () => scrollDunk(1));
+
+    if (trainingPrev) {
+      trainingPrev.addEventListener('click', () => {
+        if (trainingIndex <= 0) return;
+        stopEmbeddedPlayers();
+        trainingIndex -= 1;
+        renderTrainingVideo();
       });
     }
 
-    if (next) {
-      next.addEventListener('click', () => {
-        if (!data || !data.videos) return;
-        const totalPages = Math.ceil(data.videos.length / perPage);
-        page = Math.min(totalPages - 1, page + 1);
-        renderVideos();
+    if (trainingNext) {
+      trainingNext.addEventListener('click', () => {
+        if (trainingIndex >= trainingVideos.length - 1) return;
+        stopEmbeddedPlayers();
+        trainingIndex += 1;
+        renderTrainingVideo();
       });
     }
+
+    let touchStartX = null;
+
+    trainingTrack.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    trainingTrack.addEventListener('touchend', e => {
+      if (touchStartX == null || !trainingVideos.length) return;
+
+      const delta = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+
+      if (Math.abs(delta) < 40) return;
+
+      if (delta < 0 && trainingIndex < trainingVideos.length - 1) {
+        stopEmbeddedPlayers();
+        trainingIndex += 1;
+        renderTrainingVideo();
+      } else if (delta > 0 && trainingIndex > 0) {
+        stopEmbeddedPlayers();
+        trainingIndex -= 1;
+        renderTrainingVideo();
+      }
+    }, { passive: true });
   }
 
   function formatCompact(value) {
@@ -344,7 +510,7 @@
 
     return new Intl.NumberFormat('en-US', {
       notation: 'compact',
-      maximumFractionDigits: n >= 1000000 ? 1 : 1
+      maximumFractionDigits: 1
     }).format(n);
   }
 
