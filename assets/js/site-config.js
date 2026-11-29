@@ -10,7 +10,7 @@ window.MOJO_CONFIG = {
   // 'elfsight' = only the original Elfsight widget
   // 'custom'   = only the custom Mojo Marz carousel
   // 'both'     = show both for easy comparison/testing
-  videoMode: 'custom',
+  videoMode: 'elfsight',
 
   youtubePlaylistId: 'PLVlzbU585p1hcvDzW0wTkVweOQ_U1_azH',
 
