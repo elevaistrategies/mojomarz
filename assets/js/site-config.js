@@ -6,17 +6,19 @@ window.MOJO_CONFIG = {
   shopOpen: false,
   shopUrl: '#',
 
-  // VIDEO MODE
-  // 'elfsight' = only the original Elfsight widget
-  // 'custom'   = only the custom Mojo Marz carousel
-  // 'both'     = show both for easy comparison/testing
-  videoMode: 'elfsight',
+  // VIDEO MODE:
+  // 'custom'   = custom Mojo Marz carousel only
+  // 'elfsight' = Elfsight only, with automatic custom fallback if it fails
+  // 'both'     = show both for comparison
+  videoMode: 'custom',
 
   youtubePlaylistId: 'PLVlzbU585p1hcvDzW0wTkVweOQ_U1_azH',
 
   elfsight: {
     enabled: true,
-    widgetId: '9f028876-76eb-43d6-8099-6cf72b3633a8'
+    widgetId: '9f028876-76eb-43d6-8099-6cf72b3633a8',
+    fallbackToCustom: true,
+    fallbackDelayMs: 4500
   },
 
   socials: {
