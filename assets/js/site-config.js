@@ -5,12 +5,16 @@ window.MOJO_CONFIG = {
   shopOpen: false,
   shopUrl: '#',
 
-  // 'custom'   = custom Mojo Marz gallery
+  // 'custom'   = native Mojo Marz YouTube-powered gallery
   // 'elfsight' = original Elfsight widget
-  // 'both'     = show both for testing
+  // 'both'     = show both for A/B testing
   videoMode: 'custom',
 
-  youtubePlaylistId: 'PLVlzbU585p1hcvDzW0wTkVweOQ_U1_azH',
+  youtube: {
+    handle: '@MojoMarz8',
+    dataUrl: 'assets/data/youtube.json',
+    videosPerPage: 3
+  },
 
   elfsight: {
     enabled: true,
@@ -22,7 +26,7 @@ window.MOJO_CONFIG = {
   socials: {
     instagram: 'https://www.instagram.com/mojomarz.fitness/',
     tiktok: 'https://www.tiktok.com/@mojomarz',
-    youtube: 'https://www.youtube.com/@MojoMarz8/playlists',
+    youtube: 'https://www.youtube.com/@MojoMarz8',
     facebook: 'https://www.facebook.com/mojomarz'
   },
 

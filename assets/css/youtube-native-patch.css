@@ -1,0 +1,41 @@
+
+/* Native YouTube-backed widget refinement */
+.channel-avatar{
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.channel-stats{
+  min-height:24px;
+}
+
+.gallery-track{
+  min-height:205px;
+}
+
+.video-tile{
+  display:block;
+}
+
+.video-card-title{
+  display:block;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.fallback-tile{
+  min-height:205px;
+}
+
+@media(max-width:600px){
+  .gallery-track{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    min-height:180px;
+  }
+
+  .channel-avatar{
+    width:58px;
+    height:58px;
+  }
+}
