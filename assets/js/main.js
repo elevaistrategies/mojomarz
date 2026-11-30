@@ -434,22 +434,122 @@
     function wireInlinePlayers(scope) {
       scope.querySelectorAll('.js-video-media').forEach(button => {
         button.addEventListener('click', () => {
-          stopEmbeddedPlayers(button);
-
           const id = button.dataset.videoId;
           const title = button.dataset.videoTitle || 'YouTube video';
+          const portrait = button.dataset.portrait === 'true';
 
-          button.classList.add('is-playing');
-          button.innerHTML = `
+          // Training Reels play inline.
+          if (portrait) {
+            stopEmbeddedPlayers(button);
+
+            button.classList.add('is-playing');
+            button.innerHTML = `
+              <iframe
+                src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1"
+                title="${escapeHtml(title)}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            `;
+            return;
+          }
+
+          // Dunk Videos open in a large modal instead of playing inside the thumbnail.
+          const video = dunkVideos.find(item => item.id === id) || {
+            id,
+            title,
+            url: `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`,
+            publishedAt: '',
+            views: 0
+          };
+
+          openDunkVideoModal(video);
+        });
+      });
+    }
+
+    function openDunkVideoModal(video) {
+      closeDunkVideoModal();
+
+      const modal = document.createElement('div');
+      modal.className = 'dunk-video-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', video.title || 'Dunk video');
+
+      const watchUrl =
+        video.url ||
+        `https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`;
+
+      modal.innerHTML = `
+        <div class="dunk-video-modal-backdrop" data-dunk-modal-close></div>
+
+        <section class="dunk-video-modal-card">
+          <button
+            class="dunk-video-modal-close"
+            type="button"
+            data-dunk-modal-close
+            aria-label="Close video">
+            ×
+          </button>
+
+          <div class="dunk-video-modal-player">
             <iframe
-              src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1"
-              title="${escapeHtml(title)}"
+              src="https://www.youtube.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0&playsinline=1"
+              title="${escapeHtml(video.title || 'YouTube video')}"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen>
             </iframe>
-          `;
-        });
+          </div>
+
+          <div class="dunk-video-modal-info">
+            <h2>${escapeHtml(video.title || 'Mojo Marz')}</h2>
+
+            <div class="dunk-video-modal-meta">
+              <span>${formatCompact(video.views)} Views</span>
+              ${video.publishedAt ? `<span>${formatDate(video.publishedAt)}</span>` : ''}
+            </div>
+
+            <div class="dunk-video-modal-channel">
+              ${avatar && avatar.src ? `<img src="${escapeHtml(avatar.src)}" alt="">` : ''}
+              <div>
+                <strong>Mojo Marz</strong>
+                <span>Hybrid Athlete</span>
+              </div>
+            </div>
+
+            <a
+              class="dunk-video-youtube-link"
+              href="${escapeHtml(watchUrl)}"
+              target="_blank"
+              rel="noopener">
+              <span aria-hidden="true">▶</span>
+              Open in YouTube
+            </a>
+          </div>
+        </section>
+      `;
+
+      document.body.appendChild(modal);
+      document.body.classList.add('video-modal-open');
+
+      modal.querySelectorAll('[data-dunk-modal-close]').forEach(el => {
+        el.addEventListener('click', closeDunkVideoModal);
       });
+
+      document.addEventListener('keydown', handleDunkModalKeydown);
+    }
+
+    function handleDunkModalKeydown(event) {
+      if (event.key === 'Escape') closeDunkVideoModal();
+    }
+
+    function closeDunkVideoModal() {
+      const existing = document.querySelector('.dunk-video-modal');
+      if (existing) existing.remove();
+
+      document.body.classList.remove('video-modal-open');
+      document.removeEventListener('keydown', handleDunkModalKeydown);
     }
 
     function stopEmbeddedPlayers(except) {
@@ -568,6 +668,18 @@
 
       dunkPagination.innerHTML = '';
 
+      if (currentPage > 0) {
+        const previousPage = document.createElement('button');
+        previousPage.type = 'button';
+        previousPage.className = 'dunk-page-button dunk-page-prev';
+        previousPage.textContent = '‹';
+        previousPage.setAttribute('aria-label', 'Previous dunk video page');
+        previousPage.addEventListener('click', () => {
+          scrollToDunkPage(currentPage - 1);
+        });
+        dunkPagination.appendChild(previousPage);
+      }
+
       // Original-style compact pagination:
       // 1 ... current-1 current current+1 ... last >
       const wanted = new Set([
@@ -613,16 +725,17 @@
         previous = i;
       });
 
-      const next = document.createElement('button');
-      next.type = 'button';
-      next.className = 'dunk-page-button dunk-page-next';
-      next.textContent = '›';
-      next.disabled = currentPage >= totalPages - 1;
-      next.setAttribute('aria-label', 'Next dunk video page');
-      next.addEventListener('click', () => {
-        scrollToDunkPage(currentPage + 1);
-      });
-      dunkPagination.appendChild(next);
+      if (currentPage < totalPages - 1) {
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'dunk-page-button dunk-page-next';
+        next.textContent = '›';
+        next.setAttribute('aria-label', 'Next dunk video page');
+        next.addEventListener('click', () => {
+          scrollToDunkPage(currentPage + 1);
+        });
+        dunkPagination.appendChild(next);
+      }
     }
 
     function scrollDunk(direction) {
