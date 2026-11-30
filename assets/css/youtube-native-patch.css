@@ -475,75 +475,82 @@
 }
 
 
-/* ===== Dunk pagination + reel viewport refinement ===== */
+/* ===== Stable Dunk Video pagination ===== */
 .dunk-pagination{
+  width:100%;
   display:flex;
   justify-content:center;
   align-items:center;
   flex-wrap:wrap;
   gap:8px;
-  margin-top:18px;
+  margin:20px auto 2px;
+  text-align:center;
 }
+
+.dunk-pagination[hidden]{
+  display:none!important;
+}
+
 .dunk-page-button{
   min-width:34px;
   height:34px;
   padding:0 9px;
-  border:0;
-  border-radius:5px;
+  border:1px solid transparent;
+  border-radius:7px;
   background:#3b3b3b;
   color:#aaa;
   cursor:pointer;
+  line-height:1;
+  transition:
+    background .18s ease,
+    color .18s ease,
+    border-color .18s ease,
+    transform .18s ease;
 }
-.dunk-page-button.active{
+
+.dunk-page-button:hover:not(:disabled){
+  background:#505050;
+  color:#fff;
+  transform:translateY(-1px);
+}
+
+.dunk-page-button.active,
+.dunk-page-button[aria-current="page"]{
   background:#fff;
   color:#111;
+  border-color:#fff;
+  font-weight:700;
+  opacity:1;
 }
-.dunk-page-button:disabled{
-  opacity:.35;
+
+.dunk-page-button.active:disabled,
+.dunk-page-button[aria-current="page"]:disabled{
+  opacity:1;
   cursor:default;
 }
+
+.dunk-page-button:disabled:not(.active){
+  opacity:.32;
+  cursor:default;
+}
+
 .dunk-pagination-ellipsis{
+  min-width:22px;
   color:#888;
-  padding:0 2px;
+  text-align:center;
+  user-select:none;
 }
 
 @media(max-width:600px){
-  .training-reels-shell{
-    padding-left:10px!important;
-    padding-right:10px!important;
+  .dunk-pagination{
+    gap:6px;
+    margin-top:16px;
+    padding:0 8px;
   }
 
-  .training-reel-viewport{
-    width:min(96vw,430px)!important;
-    min-height:0!important;
-  }
-
-  .training-reel-media{
-    width:100%!important;
-    max-height:none!important;
-    min-height:0!important;
-    aspect-ratio:9/16!important;
-    border-radius:16px!important;
-  }
-
-  .training-reel-card{
-    width:100%!important;
-  }
-
-  .training-preview-strip{
-    width:min(94vw,420px)!important;
-  }
-
-  .reel-nav-left{ left:2px!important; }
-  .reel-nav-right{ right:2px!important; }
-}
-
-@media(min-width:601px) and (max-width:900px){
-  .training-reel-viewport{
-    width:min(78vw,500px)!important;
-    min-height:0!important;
-  }
-  .training-reel-media{
-    max-height:none!important;
+  .dunk-page-button{
+    min-width:32px;
+    height:32px;
+    padding:0 8px;
   }
 }
