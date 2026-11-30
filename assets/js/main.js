@@ -38,12 +38,30 @@
 
     if (!button || !layer) return;
 
-    const close = () => {
+    let menuHistoryActive = false;
+    let closingFromPopstate = false;
+
+    const closeVisual = () => {
       button.setAttribute('aria-expanded', 'false');
       button.setAttribute('aria-label', 'Open menu');
       layer.classList.remove('open');
       layer.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('menu-open');
+    };
+
+    const close = ({ fromHistory = false } = {}) => {
+      closeVisual();
+
+      if (fromHistory) {
+        menuHistoryActive = false;
+        return;
+      }
+
+      if (menuHistoryActive) {
+        menuHistoryActive = false;
+        closingFromPopstate = true;
+        history.back();
+      }
     };
 
     const open = () => {
@@ -52,6 +70,11 @@
       layer.classList.add('open');
       layer.setAttribute('aria-hidden', 'false');
       document.body.classList.add('menu-open');
+
+      if (!menuHistoryActive) {
+        history.pushState({ mojoMobileMenu: true }, '', location.href);
+        menuHistoryActive = true;
+      }
     };
 
     button.addEventListener('click', () => {
@@ -64,11 +87,28 @@
     });
 
     layer.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', close);
+      link.addEventListener('click', () => {
+        // Navigation is about to happen anyway, so just close visually.
+        menuHistoryActive = false;
+        closeVisual();
+      });
+    });
+
+    window.addEventListener('popstate', () => {
+      if (closingFromPopstate) {
+        closingFromPopstate = false;
+        return;
+      }
+
+      if (button.getAttribute('aria-expanded') === 'true') {
+        close({ fromHistory: true });
+      }
     });
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        close();
+      }
     });
   }
 
@@ -211,7 +251,13 @@
 
       renderDunkVideos();
       renderTrainingVideo();
-      setActiveType('dunk');
+
+      const requestedType =
+        location.hash.toLowerCase() === '#training'
+          ? 'training'
+          : 'dunk';
+
+      setActiveType(requestedType);
 
       if (status) {
         status.textContent = `YouTube data updated ${formatUpdatedAt(data.updatedAt)}`;
@@ -231,7 +277,13 @@
         tab.textContent = c.youtube.trainingLabel;
       }
 
-      tab.addEventListener('click', () => setActiveType(type));
+      tab.addEventListener('click', () => {
+        setActiveType(type);
+        const nextHash = type === 'training' ? '#training' : '#dunk';
+        if (location.hash !== nextHash) {
+          history.replaceState(history.state, '', nextHash);
+        }
+      });
     });
 
     function setActiveType(type) {
@@ -438,10 +490,8 @@
           const title = button.dataset.videoTitle || 'YouTube video';
           const portrait = button.dataset.portrait === 'true';
 
-          // Training Reels play inline.
           if (portrait) {
             stopEmbeddedPlayers(button);
-
             button.classList.add('is-playing');
             button.innerHTML = `
               <iframe
@@ -454,75 +504,40 @@
             return;
           }
 
-          // Dunk Videos open in a large modal instead of playing inside the thumbnail.
-          const video = dunkVideos.find(item => item.id === id) || {
-            id,
-            title,
-            url: `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`,
-            publishedAt: '',
-            views: 0
-          };
-
-          openDunkVideoModal(video);
+          const index = dunkVideos.findIndex(video => video.id === id);
+          openDunkVideoModal(index >= 0 ? index : 0);
         });
       });
     }
 
-    function openDunkVideoModal(video) {
+    function openDunkVideoModal(startIndex) {
       closeDunkVideoModal();
+
+      let modalIndex = Math.max(0, Math.min(startIndex, dunkVideos.length - 1));
 
       const modal = document.createElement('div');
       modal.className = 'dunk-video-modal';
       modal.setAttribute('role', 'dialog');
       modal.setAttribute('aria-modal', 'true');
-      modal.setAttribute('aria-label', video.title || 'Dunk video');
-
-      const watchUrl =
-        video.url ||
-        `https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`;
-
       modal.innerHTML = `
         <div class="dunk-video-modal-backdrop" data-dunk-modal-close></div>
-
         <section class="dunk-video-modal-card">
-          <button
-            class="dunk-video-modal-close"
-            type="button"
-            data-dunk-modal-close
-            aria-label="Close video">
-            ×
-          </button>
-
-          <div class="dunk-video-modal-player">
-            <iframe
-              src="https://www.youtube.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0&playsinline=1"
-              title="${escapeHtml(video.title || 'YouTube video')}"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen>
-            </iframe>
-          </div>
-
+          <button class="dunk-video-modal-close" type="button" data-dunk-modal-close aria-label="Close video">×</button>
+          <div class="dunk-video-modal-player" data-dunk-modal-player></div>
           <div class="dunk-video-modal-info">
-            <h2>${escapeHtml(video.title || 'Mojo Marz')}</h2>
-
+            <h2 data-dunk-modal-title></h2>
             <div class="dunk-video-modal-meta">
-              <span>${formatCompact(video.views)} Views</span>
-              ${video.publishedAt ? `<span>${formatDate(video.publishedAt)}</span>` : ''}
+              <span data-dunk-modal-views></span>
+              <span data-dunk-modal-date></span>
             </div>
 
-            <div class="dunk-video-modal-channel">
-              ${avatar && avatar.src ? `<img src="${escapeHtml(avatar.src)}" alt="">` : ''}
-              <div>
-                <strong>Mojo Marz</strong>
-                <span>Hybrid Athlete</span>
-              </div>
+            <div class="dunk-modal-slideshow-wrap">
+              <button class="dunk-modal-slide-nav dunk-modal-slide-prev" type="button" data-dunk-modal-prev aria-label="Previous video">‹</button>
+              <div class="dunk-modal-slideshow" data-dunk-modal-slideshow></div>
+              <button class="dunk-modal-slide-nav dunk-modal-slide-next" type="button" data-dunk-modal-next aria-label="Next video">›</button>
             </div>
 
-            <a
-              class="dunk-video-youtube-link"
-              href="${escapeHtml(watchUrl)}"
-              target="_blank"
-              rel="noopener">
+            <a class="dunk-video-youtube-link" data-dunk-modal-youtube target="_blank" rel="noopener">
               <span aria-hidden="true">▶</span>
               Open in YouTube
             </a>
@@ -533,11 +548,68 @@
       document.body.appendChild(modal);
       document.body.classList.add('video-modal-open');
 
+      const player = modal.querySelector('[data-dunk-modal-player]');
+      const title = modal.querySelector('[data-dunk-modal-title]');
+      const views = modal.querySelector('[data-dunk-modal-views]');
+      const date = modal.querySelector('[data-dunk-modal-date]');
+      const youtube = modal.querySelector('[data-dunk-modal-youtube]');
+      const rail = modal.querySelector('[data-dunk-modal-slideshow]');
+      const prev = modal.querySelector('[data-dunk-modal-prev]');
+      const next = modal.querySelector('[data-dunk-modal-next]');
+
+      const renderModalVideo = (index) => {
+        modalIndex = Math.max(0, Math.min(index, dunkVideos.length - 1));
+        const video = dunkVideos[modalIndex];
+        if (!video) return;
+
+        player.innerHTML = `
+          <iframe
+            src="https://www.youtube.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0&playsinline=1"
+            title="${escapeHtml(video.title || 'YouTube video')}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        `;
+
+        title.textContent = video.title || 'Mojo Marz';
+        views.textContent = `${formatCompact(video.views)} Views`;
+        date.textContent = formatDate(video.publishedAt);
+        youtube.href = video.url || `https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`;
+
+        rail.innerHTML = dunkVideos.map((item, i) => `
+          <button
+            class="dunk-modal-thumb${i === modalIndex ? ' active' : ''}"
+            type="button"
+            data-dunk-modal-index="${i}"
+            aria-label="Play ${escapeHtml(item.title)}">
+            <img src="${escapeHtml(item.thumbnail)}" alt="" loading="lazy">
+          </button>
+        `).join('');
+
+        rail.querySelectorAll('[data-dunk-modal-index]').forEach(button => {
+          button.addEventListener('click', () => {
+            renderModalVideo(Number(button.dataset.dunkModalIndex));
+          });
+        });
+
+        const activeThumb = rail.querySelector('.dunk-modal-thumb.active');
+        if (activeThumb) {
+          activeThumb.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' });
+        }
+
+        prev.hidden = modalIndex === 0;
+        next.hidden = modalIndex === dunkVideos.length - 1;
+      };
+
+      prev.addEventListener('click', () => renderModalVideo(modalIndex - 1));
+      next.addEventListener('click', () => renderModalVideo(modalIndex + 1));
+
       modal.querySelectorAll('[data-dunk-modal-close]').forEach(el => {
         el.addEventListener('click', closeDunkVideoModal);
       });
 
       document.addEventListener('keydown', handleDunkModalKeydown);
+      renderModalVideo(modalIndex);
     }
 
     function handleDunkModalKeydown(event) {
@@ -547,7 +619,6 @@
     function closeDunkVideoModal() {
       const existing = document.querySelector('.dunk-video-modal');
       if (existing) existing.remove();
-
       document.body.classList.remove('video-modal-open');
       document.removeEventListener('keydown', handleDunkModalKeydown);
     }
@@ -668,18 +739,6 @@
 
       dunkPagination.innerHTML = '';
 
-      if (currentPage > 0) {
-        const previousPage = document.createElement('button');
-        previousPage.type = 'button';
-        previousPage.className = 'dunk-page-button dunk-page-prev';
-        previousPage.textContent = '‹';
-        previousPage.setAttribute('aria-label', 'Previous dunk video page');
-        previousPage.addEventListener('click', () => {
-          scrollToDunkPage(currentPage - 1);
-        });
-        dunkPagination.appendChild(previousPage);
-      }
-
       // Original-style compact pagination:
       // 1 ... current-1 current current+1 ... last >
       const wanted = new Set([
@@ -725,17 +784,16 @@
         previous = i;
       });
 
-      if (currentPage < totalPages - 1) {
-        const next = document.createElement('button');
-        next.type = 'button';
-        next.className = 'dunk-page-button dunk-page-next';
-        next.textContent = '›';
-        next.setAttribute('aria-label', 'Next dunk video page');
-        next.addEventListener('click', () => {
-          scrollToDunkPage(currentPage + 1);
-        });
-        dunkPagination.appendChild(next);
-      }
+      const next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'dunk-page-button dunk-page-next';
+      next.textContent = '›';
+      next.disabled = currentPage >= totalPages - 1;
+      next.setAttribute('aria-label', 'Next dunk video page');
+      next.addEventListener('click', () => {
+        scrollToDunkPage(currentPage + 1);
+      });
+      dunkPagination.appendChild(next);
     }
 
     function scrollDunk(direction) {

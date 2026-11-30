@@ -45,8 +45,8 @@
           <div class="desktop-nav-group">
             <button type="button" class="desktop-nav-trigger">🎬 Videos <span class="nav-chevron">⌄</span></button>
             <div class="desktop-dropdown video-dropdown">
-              <a href="videos.html">🏀 Dunk Videos</a>
-              <a href="training.html">💪 Training Videos</a>
+              <a href="videos.html#dunk">🏀 Dunk Videos</a>
+              <a href="videos.html#training">💪 Training Reels</a>
             </div>
           </div>
 
