@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T15:40:13.440407+00:00",
+  "updatedAt": "2026-12-22T00:45:23.049832+00:00",
   "classification": {
     "strategy": "youtube-channel-tabs",
     "videosSource": "https://www.youtube.com/@MojoMarz8/videos",
@@ -15,7 +15,7 @@
     "avatar": "https://yt3.ggpht.com/MeQG97TWFX-ZfcQ3Syx5jHE0eJxPhuMXPmXJU8u3ihnSX6EmuoXnyMD-EgMWYr9Hx43ox__dLQ=s800-c-k-c0x00ffffff-no-rj",
     "url": "https://www.youtube.com/@MojoMarz8",
     "subscribers": 12300,
-    "videoCount": 133,
+    "videoCount": 134,
     "views": 250541
   },
   "dunkVideos": [
@@ -1161,6 +1161,16 @@
     }
   ],
   "trainingVideos": [
+    {
+      "id": "wsYRvJ4Tb_E",
+      "kind": "short",
+      "title": "🏋🏾‍♂️ Squats - (Sped Up)* 170 to 260, Idk at least 50 reps... #asmr #squats #progress #weightliting",
+      "thumbnail": "https://i.ytimg.com/vi/wsYRvJ4Tb_E/maxresdefault.jpg",
+      "publishedAt": "2026-12-21T18:00:39Z",
+      "views": 1,
+      "url": "https://www.youtube.com/watch?v=wsYRvJ4Tb_E",
+      "shortsUrl": "https://www.youtube.com/shorts/wsYRvJ4Tb_E"
+    },
     {
       "id": "cmw97cLMPuk",
       "kind": "short",
