@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T06:51:14.367195+00:00",
+  "updatedAt": "2026-12-28T22:36:59.866590+00:00",
   "classification": {
     "strategy": "youtube-channel-tabs",
     "videosSource": "https://www.youtube.com/@MojoMarz8/videos",
@@ -15,7 +15,7 @@
     "avatar": "https://yt3.ggpht.com/MeQG97TWFX-ZfcQ3Syx5jHE0eJxPhuMXPmXJU8u3ihnSX6EmuoXnyMD-EgMWYr9Hx43ox__dLQ=s800-c-k-c0x00ffffff-no-rj",
     "url": "https://www.youtube.com/@MojoMarz8",
     "subscribers": 12300,
-    "videoCount": 134,
+    "videoCount": 135,
     "views": 250730
   },
   "dunkVideos": [
@@ -1161,6 +1161,16 @@
     }
   ],
   "trainingVideos": [
+    {
+      "id": "Spr0j7poIHQ",
+      "kind": "short",
+      "title": "Buffet 🍝 #rockclimbing #exercise #fitness #calisthenics #strength",
+      "thumbnail": "https://i.ytimg.com/vi/Spr0j7poIHQ/maxresdefault.jpg",
+      "publishedAt": "2026-12-28T18:00:15Z",
+      "views": 4,
+      "url": "https://www.youtube.com/watch?v=Spr0j7poIHQ",
+      "shortsUrl": "https://www.youtube.com/shorts/Spr0j7poIHQ"
+    },
     {
       "id": "wsYRvJ4Tb_E",
       "kind": "short",
