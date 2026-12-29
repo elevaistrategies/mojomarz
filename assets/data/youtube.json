@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T07:19:01.037391+00:00",
+  "updatedAt": "2026-12-29T20:05:19.334835+00:00",
   "classification": {
     "strategy": "youtube-channel-tabs",
     "videosSource": "https://www.youtube.com/@MojoMarz8/videos",
@@ -16,7 +16,7 @@
     "url": "https://www.youtube.com/@MojoMarz8",
     "subscribers": 12300,
     "videoCount": 135,
-    "views": 250738
+    "views": 250739
   },
   "dunkVideos": [
     {
@@ -865,7 +865,7 @@
       "title": "📽🏀 Session 30: Unplanned Dunk Sesh 😰",
       "thumbnail": "https://i.ytimg.com/vi/IVO7XzEsQlA/maxresdefault.jpg",
       "publishedAt": "2024-08-01T15:39:32Z",
-      "views": 2939,
+      "views": 2940,
       "url": "https://www.youtube.com/watch?v=IVO7XzEsQlA",
       "shortsUrl": "https://www.youtube.com/shorts/IVO7XzEsQlA"
     },
@@ -1167,7 +1167,7 @@
       "title": "Buffet 🍝 #rockclimbing #exercise #fitness #calisthenics #strength",
       "thumbnail": "https://i.ytimg.com/vi/Spr0j7poIHQ/maxresdefault.jpg",
       "publishedAt": "2026-12-28T18:00:15Z",
-      "views": 9,
+      "views": 15,
       "url": "https://www.youtube.com/watch?v=Spr0j7poIHQ",
       "shortsUrl": "https://www.youtube.com/shorts/Spr0j7poIHQ"
     },
